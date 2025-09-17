@@ -1,0 +1,109 @@
+{
+  "common": {
+    "submit": "भेजें",
+    "cancel": "रद्द करें",
+    "save": "सेव करें",
+    "edit": "संपादन",
+    "delete": "हटाएं",
+    "loading": "लोड हो रहा है...",
+    "error": "त्रुटि",
+    "success": "सफल",
+    "retry": "पुनः प्रयास",
+    "back": "वापस",
+    "next": "आगे",
+    "done": "हो गया",
+    "yes": "हाँ",
+    "no": "नहीं"
+  },
+  "auth": {
+    "login": "साइन इन",
+    "register": "साइन अप",
+    "logout": "साइन आउट",
+    "email": "ईमेल",
+    "password": "पासवर्ड",
+    "confirmPassword": "पासवर्ड की पुष्टि करें",
+    "forgotPassword": "पासवर्ड भूल गए?",
+    "otpVerification": "OTP सत्यापन",
+    "enterOtp": "OTP दर्ज करें",
+    "resendOtp": "OTP पुनः भेजें",
+    "loginSuccess": "सफलतापूर्वक लॉगिन हुआ",
+    "registrationSuccess": "सफलतापूर्वक पंजीकरण हुआ",
+    "invalidCredentials": "गलत लॉगिन जानकारी",
+    "emailExists": "ईमेल पहले से मौजूद है",
+    "otpSent": "आपके ईमेल पर OTP भेजा गया",
+    "otpInvalid": "गलत OTP"
+  },
+  "navigation": {
+    "home": "होम",
+    "createReport": "शिकायत दर्ज करें",
+    "reports": "मेरी शिकायतें",
+    "profile": "प्रोफाइल"
+  },
+  "home": {
+    "welcome": "समाधान में आपका स्वागत है",
+    "subtitle": "नागरिक समस्याओं की रिपोर्ट करें और उनका समाधान ट्रैक करें",
+    "quickReport": "त्वरित रिपोर्ट",
+    "recentReports": "हाल की रिपोर्ट",
+    "statistics": "आंकड़े"
+  },
+  "report": {
+    "title": "नागरिक समस्या की रिपोर्ट करें",
+    "description": "विवरण",
+    "descriptionPlaceholder": "समस्या का विस्तार से वर्णन करें...",
+    "category": "श्रेणी",
+    "selectCategory": "श्रेणी चुनें",
+    "location": "स्थान",
+    "useCurrentLocation": "वर्तमान स्थान का उपयोग करें",
+    "addPhoto": "फोटो जोड़ें",
+    "takePhoto": "फोटो लें",
+    "chooseFromGallery": "गैलरी से चुनें",
+    "voiceInput": "आवाज इनपुट",
+    "startRecording": "रिकॉर्डिंग शुरू करें",
+    "stopRecording": "रिकॉर्डिंग बंद करें",
+    "reportSubmitted": "रिपोर्ट सफलतापूर्वक भेजी गई",
+    "reportFailed": "रिपोर्ट भेजने में असफल"
+  },
+  "categories": {
+    "roads": "सड़कें और बुनियादी ढांचा",
+    "sanitation": "स्वच्छता",
+    "streetlights": "स्ट्रीट लाइट",
+    "waterSupply": "पानी की आपूर्ति",
+    "drainage": "ड्रेनेज",
+    "publicSafety": "सार्वजनिक सुरक्षा",
+    "parks": "पार्क और मनोरंजन",
+    "other": "अन्य"
+  },
+  "status": {
+    "submitted": "भेजा गया",
+    "acknowledged": "स्वीकार किया गया",
+    "inProgress": "प्रगति में",
+    "resolved": "हल हो गया",
+    "rejected": "अस्वीकृत"
+  },
+  "reports": {
+    "myReports": "मेरी शिकायतें",
+    "noReports": "कोई शिकायत नहीं मिली",
+    "reportDetails": "शिकायत विवरण",
+    "submittedOn": "प्रस्तुत की गई",
+    "lastUpdated": "अंतिम अपडेट",
+    "trackingId": "ट्रैकिंग ID"
+  },
+  "profile": {
+    "personalInfo": "व्यक्तिगत जानकारी",
+    "name": "नाम",
+    "phone": "फोन नंबर",
+    "address": "पता",
+    "language": "भाषा",
+    "notifications": "सूचनाएं",
+    "enableNotifications": "सूचनाएं सक्षम करें",
+    "about": "समाधान के बारे में",
+    "version": "संस्करण",
+    "contactSupport": "सहायता से संपर्क करें"
+  },
+  "notifications": {
+    "reportStatusChanged": "रिपोर्ट स्थिति अपडेट हुई",
+    "reportAcknowledged": "आपकी रिपोर्ट स्वीकार की गई है",
+    "reportInProgress": "आपकी रिपोर्ट पर काम शुरू हो गया है",
+    "reportResolved": "आपकी रिपोर्ट का समाधान हो गया है"
+  }
+}

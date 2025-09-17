@@ -1,0 +1,93 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: lokdrishti_db
+      POSTGRES_USER: lokdrishti_user
+      POSTGRES_PASSWORD: lokdrishti_pass123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - lokdrishti-network
+
+  # Redis for Celery
+  redis:
+    image: redis:7-alpine
+    restart: always
+    ports:
+      - "6379:6379"
+    networks:
+      - lokdrishti-network
+
+  # Backend API
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: always
+    environment:
+      - DATABASE_URL=postgresql://lokdrishti_user:lokdrishti_pass123@db:5432/lokdrishti_db
+      - REDIS_URL=redis://redis:6379/0
+      - SECRET_KEY=your-super-secret-jwt-key-change-in-production
+      - SMTP_SERVER=smtp.gmail.com
+      - SMTP_PORT=587
+      - SMTP_USERNAME=${SMTP_USERNAME}
+      - SMTP_PASSWORD=${SMTP_PASSWORD}
+      - FROM_EMAIL=${FROM_EMAIL}
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - DEBUG=false
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./backend/app:/app/app
+    depends_on:
+      - db
+      - redis
+    networks:
+      - lokdrishti-network
+    command: >
+      sh -c "
+        echo 'Waiting for database...'
+        while ! nc -z db 5432; do sleep 1; done
+        echo 'Database is ready!'
+        
+        echo 'Running migrations...'
+        alembic upgrade head
+        
+        echo 'Initializing database...'
+        python -c 'from app.services.init_db import init_database; init_database()'
+        
+        echo 'Starting server...'
+        uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+      "
+
+  # Nginx Reverse Proxy
+  nginx:
+    image: nginx:alpine
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/ssl:/etc/nginx/ssl
+      - ./uploads:/var/www/uploads
+    depends_on:
+      - backend
+    networks:
+      - lokdrishti-network
+
+volumes:
+  postgres_data:
+
+networks:
+  lokdrishti-network:
+    driver: bridge

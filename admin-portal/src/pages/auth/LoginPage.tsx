@@ -1,0 +1,163 @@
+import React, { useState, useEffect } from 'react';
+import { Form, Input, Button, Checkbox, Typography, Spin } from 'antd';
+import { UserOutlined, LockOutlined, EyeInvisibleOutlined, EyeTwoTone } from '@ant-design/icons';
+import { useNavigate, useLocation } from 'react-router-dom';
+import authService from '../../services/auth';
+import { LoginRequest } from '../../types/api';
+import './LoginPage.css';
+
+const { Title, Text } = Typography;
+
+const LoginPage: React.FC = () => {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [rememberMe, setRememberMe] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const from = (location.state as any)?.from?.pathname || '/dashboard';
+
+  const onFinish = async (values: LoginRequest) => {
+    setLoading(true);
+    setError(null);
+
+    try {
+      await authService.login(values);
+      if (rememberMe) {
+        localStorage.setItem('rememberLogin', 'true');
+      }
+      navigate(from, { replace: true });
+    } catch (err: any) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleForgotPassword = () => {
+    // Add your forgot password logic here
+    console.log('Forgot password clicked');
+  };
+
+  return (
+    <div className="login-container">
+      {/* Subtle background noise texture */}
+      <div className="noise-overlay"></div>
+
+      <div className="login-form">
+        {/* Simple logo and title */}
+        <div className="header">
+          <div className="logo">
+            <div className="logo-icon">🔐</div>
+          </div>
+          <Title level={1} className="title">
+            Welcome Back
+          </Title>
+          <Text className="subtitle">
+            Sign in to your account
+          </Text>
+        </div>
+
+        {error && (
+          <div className="error-message">
+            {error}
+          </div>
+        )}
+
+        <Form
+          name="login"
+          onFinish={onFinish}
+          autoComplete="off"
+          layout="vertical"
+        >
+          <Form.Item
+            name="email"
+            rules={[
+              { required: true, message: 'Email is required' },
+              { type: 'email', message: 'Please enter a valid email' }
+            ]}
+          >
+            <div className="input-group">
+              <UserOutlined className="input-icon" />
+              <Input 
+                placeholder="Enter your email"
+                className="modern-input"
+                size="large"
+              />
+              <div className="input-border"></div>
+            </div>
+          </Form.Item>
+
+          <Form.Item
+            name="password"
+            rules={[
+              { required: true, message: 'Password is required' }
+            ]}
+          >
+            <div className="input-group">
+              <LockOutlined className="input-icon" />
+              <Input.Password
+                placeholder="Enter your password"
+                className="modern-input"
+                size="large"
+                iconRender={(visible) => (visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />)}
+              />
+              <div className="input-border"></div>
+            </div>
+          </Form.Item>
+
+          <div className="form-options">
+            <Checkbox 
+              checked={rememberMe}
+              onChange={(e) => setRememberMe(e.target.checked)}
+              className="remember-checkbox"
+            >
+              Remember me
+            </Checkbox>
+            <button 
+              type="button" 
+              onClick={handleForgotPassword}
+              className="forgot-link"
+            >
+              Forgot password?
+            </button>
+          </div>
+
+          <Form.Item>
+            <Button
+              type="primary"
+              htmlType="submit"
+              loading={loading}
+              block
+              className="login-button"
+              size="large"
+            >
+              {loading ? (
+                <div className="loading-content">
+                  <div className="spinner"></div>
+                  <span>Signing in...</span>
+                </div>
+              ) : (
+                'Sign In'
+              )}
+            </Button>
+          </Form.Item>
+        </Form>
+
+        <div className="demo-credentials">
+          <Text className="demo-title">Demo Credentials</Text>
+          <div className="credential-row">
+            <span>Email:</span>
+            <span>admin@lokdrishti.com</span>
+          </div>
+          <div className="credential-row">
+            <span>Password:</span>
+            <span>admin123</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default LoginPage;

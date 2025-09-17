@@ -1,0 +1,66 @@
+{
+  "expo": {
+    "name": "Lok Drishti Mobile",
+    "slug": "lokdrishti-mobile",
+    "version": "1.0.0",
+    "main": "index.js",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#667eea"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "jsEngine": "jsc",
+      "bundleIdentifier": "com.lokdrishti.mobile",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "This app needs access to your location to tag civic issues with GPS coordinates.",
+        "NSCameraUsageDescription": "This app needs access to your camera to take photos of civic issues.",
+        "NSPhotoLibraryUsageDescription": "This app needs access to your photo library to select images for civic issue reports.",
+        "NSMicrophoneUsageDescription": "This app needs access to your microphone for voice input when reporting issues.",
+        "NSSpeechRecognitionUsageDescription": "This app uses speech recognition to convert your voice input to text."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#667eea"
+      },
+      "package": "com.lokdrishti.mobile",
+      "versionCode": 1,
+      "jsEngine": "jsc",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "RECORD_AUDIO",
+        "INTERNET",
+        "VIBRATE",
+        "RECEIVE_BOOT_COMPLETED"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-location",
+      "expo-camera",
+      "expo-image-picker",
+      "expo-notifications"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "lokdrishti-mobile-app"
+      }
+    }
+  }
+}
