@@ -337,7 +337,7 @@ const CivicDashboard: React.FC = () => {
       style={{ padding: 24 }}
     >
       {/* Header */}
-      <div style={{ marginBottom: 32 }}>
+      <div style={{ marginBottom: 32 }} className="animate-slide-up">
         <div
           style={{
             display: "flex",
@@ -404,6 +404,7 @@ const CivicDashboard: React.FC = () => {
             </Button>
           }
           style={{ marginBottom: 24 }}
+          className="animate-fade-in"
         />
       )}
 

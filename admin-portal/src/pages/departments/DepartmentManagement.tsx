@@ -542,9 +542,9 @@ const DepartmentManagement: React.FC = () => {
   };
 
   return (
-    <div className="department-page" style={{ padding: "24px" }}>
+    <div className="department-page animate-fade-in" style={{ padding: "24px" }}>
       {/* Header */}
-      <div className="page-header" style={{ marginBottom: "24px" }}>
+      <div className="page-header animate-slide-up" style={{ marginBottom: "24px" }}>
         <div
           style={{
             display: "flex",
@@ -566,6 +566,7 @@ const DepartmentManagement: React.FC = () => {
             type="primary"
             icon={<PlusOutlined />}
             onClick={handleAddDepartment}
+            className="animate-scale-in"
           >
             Add Department
           </Button>
@@ -574,7 +575,7 @@ const DepartmentManagement: React.FC = () => {
         {/* Stats Cards */}
         <Row className="department-stats" gutter={16} style={{ marginBottom: "24px" }}>
           <Col xs={24} sm={6}>
-            <Card>
+            <Card className="animate-scale-in">
               <Statistic
                 title="Total Departments"
                 value={stats.total}
@@ -584,7 +585,7 @@ const DepartmentManagement: React.FC = () => {
             </Card>
           </Col>
           <Col xs={24} sm={6}>
-            <Card>
+            <Card className="animate-scale-in" style={{ animationDelay: "0.1s" }}>
               <Statistic
                 title="Active"
                 value={stats.active}
@@ -594,7 +595,7 @@ const DepartmentManagement: React.FC = () => {
             </Card>
           </Col>
           <Col xs={24} sm={6}>
-            <Card>
+            <Card className="animate-scale-in" style={{ animationDelay: "0.2s" }}>
               <Statistic
                 title="Total Staff"
                 value={stats.totalStaff}
@@ -604,7 +605,7 @@ const DepartmentManagement: React.FC = () => {
             </Card>
           </Col>
           <Col xs={24} sm={6}>
-            <Card>
+            <Card className="animate-scale-in" style={{ animationDelay: "0.3s" }}>
               <Statistic
                 title="Total Budget"
                 value={stats.totalBudget / 1000000}
@@ -618,7 +619,7 @@ const DepartmentManagement: React.FC = () => {
         </Row>
 
         {/* Filters */}
-        <Card className="department-filters" style={{ marginBottom: "24px" }}>
+        <Card className="department-filters animate-slide-up" style={{ marginBottom: "24px" }}>
           <Row gutter={16} align="middle">
             <Col flex="1">
               <Input.Search
@@ -649,7 +650,7 @@ const DepartmentManagement: React.FC = () => {
       </div>
 
       {/* Departments Table */}
-      <Card className="department-table">
+      <Card className="department-table animate-slide-up" style={{ animationDelay: "0.1s" }}>
         <Table
           columns={columns}
           dataSource={filteredDepartments}

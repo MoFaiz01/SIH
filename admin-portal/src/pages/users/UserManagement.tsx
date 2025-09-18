@@ -408,7 +408,7 @@ const UserManagement: React.FC = () => {
       style={{ padding: "24px" }}
     >
       {/* Header */}
-      <div style={{ marginBottom: "32px" }}>
+      <div className="animate-slide-up" style={{ marginBottom: "32px" }}>
         <div
           style={{
             display: "flex",
@@ -449,6 +449,7 @@ const UserManagement: React.FC = () => {
               icon={<PlusOutlined />}
               type="primary"
               onClick={handleCreateUser}
+              className="animate-scale-in"
             >
               Add User
             </Button>
@@ -562,6 +563,7 @@ const UserManagement: React.FC = () => {
         onRefresh={handleRefresh}
         onExport={handleExport}
         className="animate-slide-up"
+        style={{ animationDelay: "0.1s" }}
       />
 
       {/* User Modal */}

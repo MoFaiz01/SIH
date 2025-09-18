@@ -1,88 +1,236 @@
-/* IssueManagement specific styles */
+/* Enhanced IssueManagement specific styles */
 
 .issue-page {
   display: block;
+  position: relative;
+}
+
+.issue-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(37, 99, 235, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.02) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
 }
 
 /* Header area */
 .issue-page .page-header {
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-6);
 }
 
-/* Stats cards */
+/* Enhanced Stats cards */
 .issue-stats .ant-card {
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-gray-200);
-  box-shadow: var(--shadow-sm);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-2xl);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.1),
+    0 4px 16px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all var(--transition-slow);
+  position: relative;
+  overflow: hidden;
 }
 
 /* Filters card */
 .issue-filters .ant-card {
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-2xl);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    0 2px 8px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all var(--transition-slow);
 }
 
 /* Table polish */
 .issue-table .ant-table {
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
 }
 
 .issue-table .ant-table-thead > tr > th {
-  background: var(--gray-100) !important;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.05), rgba(255, 107, 53, 0.05)) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+  font-weight: var(--font-semibold) !important;
+}
+
+.issue-table .ant-table-tbody > tr:hover > td {
+  background: rgba(37, 99, 235, 0.02) !important;
 }
 
 /* Drawer details */
 .issue-drawer .ant-descriptions-view {
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
 }
 
 /* Modal form spacing */
 .issue-modal .ant-form-item {
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
 }
 
 /* Attachments grid */
 .issue-attachments .ant-card {
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-xl);
   overflow: hidden;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  transition: all var(--transition-fast);
+}
+
+.issue-attachments .ant-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Issue status indicators */
+.issue-status {
+  position: relative;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-xl);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.issue-status.open {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(239, 68, 68, 0.05));
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.issue-status.in-progress {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(251, 191, 36, 0.05));
+  color: #d97706;
+  border: 1px solid rgba(251, 191, 36, 0.2);
+}
+
+.issue-status.resolved {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(34, 197, 94, 0.05));
+  color: #16a34a;
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.issue-status.closed {
+  background: linear-gradient(135deg, rgba(107, 114, 128, 0.1), rgba(107, 114, 128, 0.05));
+  color: #6b7280;
+  border: 1px solid rgba(107, 114, 128, 0.2);
+}
+
+/* Priority indicators */
+.issue-priority {
+  position: relative;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.issue-priority.high {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(239, 68, 68, 0.08));
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.issue-priority.medium {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(251, 191, 36, 0.08));
+  color: #d97706;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.issue-priority.low {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.15), rgba(34, 197, 94, 0.08));
+  color: #16a34a;
+  border: 1px solid rgba(34, 197, 94, 0.3);
 }
 
 /* Mobile responsive adjustments */
 @media (max-width: 575px) {
   .issue-page .page-header {
-    margin-bottom: var(--space-3);
-  }
-
-  .issue-stats .ant-card,
-  .issue-filters .ant-card {
-    margin-bottom: var(--space-3);
-    border-radius: var(--radius-md);
-  }
-
-  .issue-table .ant-table {
-    border-radius: var(--radius-md);
-  }
-
-  .issue-modal .ant-form-item {
-    margin-bottom: var(--space-2);
-  }
-
-  .issue-attachments .ant-card {
-    margin-bottom: var(--space-2);
-  }
-}
-
-@media (min-width: 576px) and (max-width: 767px) {
-  .issue-page .page-header {
-    margin-bottom: var(--space-3);
+    margin-bottom: var(--space-4);
   }
 
   .issue-stats .ant-card,
   .issue-filters .ant-card {
     margin-bottom: var(--space-4);
+    border-radius: var(--radius-xl);
+    backdrop-filter: blur(10px);
+  }
+
+  .issue-table .ant-table {
+    border-radius: var(--radius-xl);
+  }
+
+  .issue-modal .ant-form-item {
+    margin-bottom: var(--space-3);
   }
 
   .issue-attachments .ant-card {
     margin-bottom: var(--space-3);
+  }
+}
+
+@media (min-width: 576px) and (max-width: 767px) {
+  .issue-page .page-header {
+    margin-bottom: var(--space-4);
+  }
+
+  .issue-stats .ant-card,
+  .issue-filters .ant-card {
+    margin-bottom: var(--space-5);
+  }
+
+  .issue-attachments .ant-card {
+    margin-bottom: var(--space-4);
+  }
+}
+
+/* Enhanced animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.5s ease-out;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
@@ -91,4 +239,39 @@ body.dark-theme .issue-stats .ant-card,
 body.dark-theme .issue-table .ant-table,
 body.dark-theme .issue-filters .ant-card {
   border-color: var(--color-dark-border);
+}
+
+body.dark-theme .issue-status.open {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.1));
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+body.dark-theme .issue-status.in-progress {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(251, 191, 36, 0.1));
+  border-color: rgba(251, 191, 36, 0.3);
+}
+
+body.dark-theme .issue-status.resolved {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(34, 197, 94, 0.1));
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+body.dark-theme .issue-status.closed {
+  background: linear-gradient(135deg, rgba(107, 114, 128, 0.2), rgba(107, 114, 128, 0.1));
+  border-color: rgba(107, 114, 128, 0.3);
+}
+
+body.dark-theme .issue-priority.high {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.25), rgba(239, 68, 68, 0.15));
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+body.dark-theme .issue-priority.medium {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.25), rgba(251, 191, 36, 0.15));
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+body.dark-theme .issue-priority.low {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.25), rgba(34, 197, 94, 0.15));
+  border-color: rgba(34, 197, 94, 0.4);
 }

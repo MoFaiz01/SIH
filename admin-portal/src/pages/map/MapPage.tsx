@@ -477,10 +477,11 @@ const MapPage: React.FC = () => {
   };
 
   return (
-    <div className="fade-in">
+    <div className="animate-fade-in">
       <Space direction="vertical" size={24} style={{ width: "100%" }}>
         {/* Header */}
         <div
+          className="animate-slide-up"
           style={{
             display: "flex",
             justifyContent: "space-between",
@@ -518,7 +519,7 @@ const MapPage: React.FC = () => {
         <Row gutter={[16, 16]}>
           <Col xs={12} sm={6}>
             <Card
-              className="hover-lift"
+              className="hover-lift animate-scale-in"
               style={{ textAlign: "center", borderRadius: "12px" }}
             >
               <Statistic
@@ -535,8 +536,8 @@ const MapPage: React.FC = () => {
           </Col>
           <Col xs={12} sm={6}>
             <Card
-              className="hover-lift"
-              style={{ textAlign: "center", borderRadius: "12px" }}
+              className="hover-lift animate-scale-in"
+              style={{ textAlign: "center", borderRadius: "12px", animationDelay: "0.1s" }}
             >
               <Statistic
                 title="Pending"
@@ -552,8 +553,8 @@ const MapPage: React.FC = () => {
           </Col>
           <Col xs={12} sm={6}>
             <Card
-              className="hover-lift"
-              style={{ textAlign: "center", borderRadius: "12px" }}
+              className="hover-lift animate-scale-in"
+              style={{ textAlign: "center", borderRadius: "12px", animationDelay: "0.2s" }}
             >
               <Statistic
                 title="In Progress"
@@ -569,8 +570,8 @@ const MapPage: React.FC = () => {
           </Col>
           <Col xs={12} sm={6}>
             <Card
-              className="hover-lift"
-              style={{ textAlign: "center", borderRadius: "12px" }}
+              className="hover-lift animate-scale-in"
+              style={{ textAlign: "center", borderRadius: "12px", animationDelay: "0.3s" }}
             >
               <Statistic
                 title="Critical"
@@ -590,8 +591,8 @@ const MapPage: React.FC = () => {
 
         {/* Map */}
         <Card
-          className="hover-lift"
-          style={{ borderRadius: "16px", overflow: "hidden" }}
+          className="hover-lift animate-slide-up"
+          style={{ borderRadius: "16px", overflow: "hidden", animationDelay: "0.1s" }}
           bodyStyle={{ padding: 0 }}
         >
           <div

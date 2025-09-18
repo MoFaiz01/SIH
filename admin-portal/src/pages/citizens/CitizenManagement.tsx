@@ -417,9 +417,9 @@ const CitizenManagement: React.FC = () => {
   };
 
   return (
-    <div className="citizen-page" style={{ padding: "24px" }}>
+    <div className="citizen-page animate-fade-in" style={{ padding: "24px" }}>
       {/* Header */}
-      <div className="page-header">
+      <div className="page-header animate-slide-up">
         <div className="header-actions">
           <div>
             <Title level={2} style={{ margin: 0 }}>
@@ -433,6 +433,7 @@ const CitizenManagement: React.FC = () => {
             type="primary"
             icon={<PlusOutlined />}
             onClick={handleAddCitizen}
+            className="animate-scale-in"
           >
             Add Citizen
           </Button>
@@ -441,7 +442,7 @@ const CitizenManagement: React.FC = () => {
         {/* Stats Cards */}
         <Row gutter={16} className="citizen-stats" style={{ marginBottom: "24px" }}>
           <Col xs={24} sm={6}>
-            <Card>
+            <Card className="animate-scale-in">
               <Statistic
                 title="Total Citizens"
                 value={stats.total}
@@ -451,7 +452,7 @@ const CitizenManagement: React.FC = () => {
             </Card>
           </Col>
           <Col xs={24} sm={6}>
-            <Card>
+            <Card className="animate-scale-in" style={{ animationDelay: "0.1s" }}>
               <Statistic
                 title="Verified"
                 value={stats.verified}
@@ -461,7 +462,7 @@ const CitizenManagement: React.FC = () => {
             </Card>
           </Col>
           <Col xs={24} sm={6}>
-            <Card>
+            <Card className="animate-scale-in" style={{ animationDelay: "0.2s" }}>
               <Statistic
                 title="Unverified"
                 value={stats.unverified}
@@ -471,7 +472,7 @@ const CitizenManagement: React.FC = () => {
             </Card>
           </Col>
           <Col xs={24} sm={6}>
-            <Card>
+            <Card className="animate-scale-in" style={{ animationDelay: "0.3s" }}>
               <Statistic
                 title="Recent (30 days)"
                 value={stats.recentRegistrations}
@@ -483,7 +484,7 @@ const CitizenManagement: React.FC = () => {
         </Row>
 
         {/* Filters */}
-        <Card className="citizen-filters" style={{ marginBottom: "24px" }}>
+        <Card className="citizen-filters animate-slide-up" style={{ marginBottom: "24px" }}>
           <Row gutter={16} align="middle">
             <Col flex="1">
               <Input.Search
@@ -514,7 +515,7 @@ const CitizenManagement: React.FC = () => {
       </div>
 
       {/* Citizens Table */}
-      <Card className="citizen-table">
+      <Card className="citizen-table animate-slide-up" style={{ animationDelay: "0.1s" }}>
         <Table
           columns={columns}
           dataSource={filteredCitizens}

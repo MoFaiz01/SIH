@@ -492,11 +492,11 @@ const ReportsPage: React.FC = () => {
   };
 
   return (
-    <div className="reports-page fade-in">
+    <div className="reports-page animate-fade-in">
       <Space direction="vertical" size={24} style={{ width: "100%" }}>
         {/* Header */}
         <div
-          className="page-header"
+          className="page-header animate-slide-up"
           style={{
             display: "flex",
             justifyContent: "space-between",
@@ -522,7 +522,7 @@ const ReportsPage: React.FC = () => {
             >
               Refresh
             </Button>
-            <Button type="primary" icon={<PlusOutlined />}>
+            <Button type="primary" icon={<PlusOutlined />} className="animate-scale-in">
               New Report
             </Button>
           </Space>
@@ -532,7 +532,7 @@ const ReportsPage: React.FC = () => {
         <Row className="reports-stats" gutter={[16, 16]}>
           <Col xs={12} sm={6} lg={6}>
             <Card
-              className="hover-lift"
+              className="hover-lift animate-scale-in"
               style={{ textAlign: "center", borderRadius: "12px" }}
             >
               <Statistic
@@ -549,8 +549,8 @@ const ReportsPage: React.FC = () => {
           </Col>
           <Col xs={12} sm={6} lg={6}>
             <Card
-              className="hover-lift"
-              style={{ textAlign: "center", borderRadius: "12px" }}
+              className="hover-lift animate-scale-in"
+              style={{ textAlign: "center", borderRadius: "12px", animationDelay: "0.1s" }}
             >
               <Statistic
                 title="Pending"
@@ -566,8 +566,8 @@ const ReportsPage: React.FC = () => {
           </Col>
           <Col xs={12} sm={6} lg={6}>
             <Card
-              className="hover-lift"
-              style={{ textAlign: "center", borderRadius: "12px" }}
+              className="hover-lift animate-scale-in"
+              style={{ textAlign: "center", borderRadius: "12px", animationDelay: "0.2s" }}
             >
               <Statistic
                 title="In Progress"
@@ -583,8 +583,8 @@ const ReportsPage: React.FC = () => {
           </Col>
           <Col xs={12} sm={6} lg={6}>
             <Card
-              className="hover-lift"
-              style={{ textAlign: "center", borderRadius: "12px" }}
+              className="hover-lift animate-scale-in"
+              style={{ textAlign: "center", borderRadius: "12px", animationDelay: "0.3s" }}
             >
               <Statistic
                 title="Resolved"
@@ -601,7 +601,7 @@ const ReportsPage: React.FC = () => {
         </Row>
 
         {/* Filters */}
-        <Card className="reports-filters" style={{ borderRadius: "16px" }}>
+        <Card className="reports-filters animate-slide-up" style={{ borderRadius: "16px" }}>
           <Row gutter={[16, 16]} align="middle">
             <Col xs={24} sm={8} lg={6}>
               <Input
@@ -692,8 +692,8 @@ const ReportsPage: React.FC = () => {
 
         {/* Reports Table */}
         <Card
-          className="reports-table hover-lift"
-          style={{ borderRadius: "16px" }}
+          className="reports-table hover-lift animate-slide-up"
+          style={{ borderRadius: "16px", animationDelay: "0.1s" }}
           bodyStyle={{ padding: "24px" }}
         >
           <Table

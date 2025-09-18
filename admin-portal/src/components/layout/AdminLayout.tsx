@@ -66,6 +66,7 @@ const AdminLayout: React.FC = () => {
   const [searchVisible, setSearchVisible] = useState(false);
   const [notificationDrawer, setNotificationDrawer] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [hoveredMenuItem, setHoveredMenuItem] = useState<string | null>(null);
   const navigate = useNavigate();
   const location = useLocation();
   const currentUser = tokenManager.getUser();
@@ -397,11 +398,11 @@ const AdminLayout: React.FC = () => {
 
   return (
     <React.Fragment>
-      <Layout style={{ minHeight: "100vh" }}>
+      <Layout className="animate-fade-in" style={{ minHeight: "100vh" }}>
         {/* Mobile Overlay */}
         {isMobile && !collapsed && (
           <div
-            className="mobile-overlay"
+            className="mobile-overlay animate-fade-in"
             onClick={() => setCollapsed(true)}
             style={{
               position: "fixed",
@@ -421,6 +422,7 @@ const AdminLayout: React.FC = () => {
           collapsed={collapsed}
           breakpoint="lg"
           collapsedWidth={isMobile ? 0 : 80}
+          className="animate-slide-up"
           style={{
             background: isDarkMode
               ? "var(--color-charcoal-dark)"
@@ -543,6 +545,15 @@ const AdminLayout: React.FC = () => {
               background: "transparent",
               paddingTop: "8px",
             }}
+            onMouseEnter={(e) => {
+              const target = e.target as HTMLElement;
+              const menuItem = target.closest('.ant-menu-item');
+              if (menuItem) {
+                const key = menuItem.getAttribute('data-menu-id');
+                setHoveredMenuItem(key);
+              }
+            }}
+            onMouseLeave={() => setHoveredMenuItem(null)}
           />
 
           {/* Bottom section for theme toggle */}
@@ -566,6 +577,7 @@ const AdminLayout: React.FC = () => {
                 type="text"
                 icon={isDarkMode ? <SunOutlined /> : <MoonOutlined />}
                 onClick={toggleTheme}
+                className="animate-scale-in"
                 style={{
                   width: collapsed ? "48px" : "100%",
                   height: "40px",
@@ -573,6 +585,7 @@ const AdminLayout: React.FC = () => {
                   alignItems: "center",
                   justifyContent: collapsed ? "center" : "flex-start",
                   color: isDarkMode ? "#fff" : "#666",
+                  animationDelay: "0.4s",
                 }}
               >
                 {!collapsed && (isDarkMode ? "Light Mode" : "Dark Mode")}
@@ -583,7 +596,7 @@ const AdminLayout: React.FC = () => {
 
         <Layout>
           <Header
-            className="main-header"
+            className="main-header animate-slide-down"
             style={{
               padding: "0 var(--spacing-6)",
               background: isDarkMode
@@ -603,6 +616,7 @@ const AdminLayout: React.FC = () => {
                 type="text"
                 icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
                 onClick={() => setCollapsed(!collapsed)}
+                className="animate-scale-in"
                 style={{
                   fontSize: "16px",
                   width: 40,
@@ -636,6 +650,7 @@ const AdminLayout: React.FC = () => {
                   type="text"
                   icon={<SearchOutlined />}
                   onClick={() => setSearchVisible(true)}
+                  className="animate-scale-in"
                   style={{
                     color: isDarkMode
                       ? "var(--color-dark-text-primary)"
@@ -643,6 +658,7 @@ const AdminLayout: React.FC = () => {
                     borderRadius: "var(--border-radius-md)",
                     width: 40,
                     height: 40,
+                    animationDelay: "0.1s",
                   }}
                 />
               </Tooltip>
@@ -658,6 +674,7 @@ const AdminLayout: React.FC = () => {
                     type="text"
                     icon={<BellOutlined />}
                     onClick={() => setNotificationDrawer(true)}
+                    className="animate-scale-in"
                     style={{
                       color: isDarkMode
                         ? "var(--color-dark-text-primary)"
@@ -665,6 +682,7 @@ const AdminLayout: React.FC = () => {
                       borderRadius: "var(--border-radius-md)",
                       width: 40,
                       height: 40,
+                      animationDelay: "0.2s",
                     }}
                   />
                 </Badge>
@@ -677,6 +695,7 @@ const AdminLayout: React.FC = () => {
                 trigger={["click"]}
               >
                 <div
+                  className="animate-scale-in"
                   style={{
                     cursor: "pointer",
                     padding: "8px 12px",
@@ -684,6 +703,7 @@ const AdminLayout: React.FC = () => {
                     background: isDarkMode ? "#333" : "#f5f5f5",
                     transition: "all 0.3s ease",
                     border: `1px solid ${isDarkMode ? "#444" : "#e0e0e0"}`,
+                    animationDelay: "0.3s",
                   }}
                 >
                   <Space align="center">
@@ -721,7 +741,7 @@ const AdminLayout: React.FC = () => {
           </Header>
 
           <Content
-            className="main-content"
+            className="main-content animate-fade-in"
             style={{
               margin: isMobile ? "var(--spacing-4)" : "var(--spacing-6)",
               padding: isMobile ? "var(--spacing-4)" : "var(--spacing-6)",
@@ -734,6 +754,7 @@ const AdminLayout: React.FC = () => {
               position: "relative",
               overflow: "auto",
               marginLeft: !isMobile && !collapsed ? 200 : isMobile ? "var(--spacing-4)" : "var(--spacing-6)",
+              animationDelay: "0.2s",
             }}
           >
             <Outlet />
@@ -747,6 +768,7 @@ const AdminLayout: React.FC = () => {
           height={400}
           open={searchVisible}
           onClose={() => setSearchVisible(false)}
+          className="animate-slide-down"
           styles={{
             body: { padding: 0 },
           }}
@@ -816,6 +838,7 @@ const AdminLayout: React.FC = () => {
           width={400}
           open={notificationDrawer}
           onClose={() => setNotificationDrawer(false)}
+          className="animate-slide-left"
           extra={
             <Button type="link" size="small">
               Mark all as read

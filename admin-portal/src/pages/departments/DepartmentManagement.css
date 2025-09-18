@@ -1,94 +1,137 @@
-/* DepartmentManagement specific styles */
+/* Enhanced DepartmentManagement specific styles */
 
 .department-page {
   display: block;
+  position: relative;
+}
+
+.department-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 30% 80%, rgba(37, 99, 235, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.02) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
 }
 
 /* Header area */
 .department-page .page-header {
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-6);
 }
 
 .department-page .header-actions {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
 }
 
-/* Stats cards */
+/* Enhanced Stats cards */
 .department-stats .ant-card {
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-gray-200);
-  box-shadow: var(--shadow-sm);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-2xl);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.1),
+    0 4px 16px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all var(--transition-slow);
+  position: relative;
+  overflow: hidden;
 }
 
 /* Filters card */
 .department-filters .ant-card {
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-2xl);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    0 2px 8px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all var(--transition-slow);
 }
 
 /* Table polish */
 .department-table .ant-table {
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
 }
 
 .department-table .ant-table-thead > tr > th {
-  background: var(--gray-100) !important;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.05), rgba(255, 107, 53, 0.05)) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+  font-weight: var(--font-semibold) !important;
+}
+
+.department-table .ant-table-tbody > tr:hover > td {
+  background: rgba(37, 99, 235, 0.02) !important;
 }
 
 /* Drawer details */
 .department-drawer .ant-descriptions-view {
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
 }
 
 /* Modal form spacing */
 .department-modal .ant-form-item {
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
 }
 
 /* Quick tag list style */
 .department-tags .ant-tag {
-  margin-bottom: var(--space-1);
+  margin-bottom: var(--space-2);
 }
 
 /* Mobile responsive adjustments */
 @media (max-width: 575px) {
   .department-page .page-header {
-    margin-bottom: var(--space-3);
+    margin-bottom: var(--space-4);
   }
 
   .department-page .header-actions {
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--space-2);
-    margin-bottom: var(--space-2);
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
   }
 
   .department-stats .ant-card,
   .department-filters .ant-card {
-    margin-bottom: var(--space-3);
-    border-radius: var(--radius-md);
+    margin-bottom: var(--space-4);
+    border-radius: var(--radius-xl);
+    backdrop-filter: blur(10px);
   }
 
   .department-table .ant-table {
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-xl);
   }
 
   .department-modal .ant-form-item {
-    margin-bottom: var(--space-2);
+    margin-bottom: var(--space-3);
   }
 }
 
 @media (min-width: 576px) and (max-width: 767px) {
   .department-page .header-actions {
     flex-wrap: wrap;
-    gap: var(--space-2);
+    gap: var(--space-3);
   }
 
   .department-stats .ant-card,
   .department-filters .ant-card {
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-5);
   }
 }
 

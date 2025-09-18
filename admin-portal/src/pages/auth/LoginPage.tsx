@@ -57,11 +57,11 @@ const LoginPage: React.FC = () => {
       {/* Subtle background noise texture */}
       <div className="noise-overlay"></div>
 
-      <div className="login-form reveal-on-scroll in-view">
+      <div className="login-form reveal-on-scroll in-view animate-fade-in">
         {/* Header */}
-        <div className="header">
+        <div className="header animate-slide-up">
           <div className="logo">
-            <div className="logo-icon">🔐</div>
+            <div className="logo-icon animate-scale-in">🔐</div>
           </div>
           <Title level={1} className="title">
             Welcome Back
@@ -69,7 +69,7 @@ const LoginPage: React.FC = () => {
           <Text className="subtitle">Sign in to your account</Text>
         </div>
 
-        {error && <div className="error-message">{error}</div>}
+        {error && <div className="error-message animate-fade-in">{error}</div>}
 
         <Form
           form={form}
@@ -77,6 +77,7 @@ const LoginPage: React.FC = () => {
           onFinish={onFinish}
           autoComplete="off"
           layout="vertical"
+          className="animate-slide-up"
         >
           {/* Email */}
           <Form.Item
@@ -150,7 +151,7 @@ const LoginPage: React.FC = () => {
             >
               {loading ? (
                 <div className="loading-content">
-                  <div className="spinner"></div>
+                  <div className="spinner animate-spin"></div>
                   <span>Signing in...</span>
                 </div>
               ) : (
@@ -161,7 +162,11 @@ const LoginPage: React.FC = () => {
         </Form>
 
         {/* Demo credentials */}
-        <div className="demo-credentials reveal-on-scroll" onClick={fillDemoCredentials}>
+        <div
+          className="demo-credentials reveal-on-scroll animate-fade-in"
+          onClick={fillDemoCredentials}
+          style={{ cursor: 'pointer' }}
+        >
           <Text className="demo-title">Demo Credentials (click to autofill)</Text>
           <div className="credential-row">
             <span>Email:</span>

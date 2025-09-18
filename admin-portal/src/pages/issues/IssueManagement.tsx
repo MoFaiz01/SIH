@@ -524,9 +524,9 @@ const IssueManagement: React.FC = () => {
   };
 
   return (
-    <div className="issue-page" style={{ padding: "24px" }}>
+    <div className="issue-page animate-fade-in" style={{ padding: "24px" }}>
       {/* Header */}
-      <div className="page-header" style={{ marginBottom: "24px" }}>
+      <div className="page-header animate-slide-up" style={{ marginBottom: "24px" }}>
         <div
           style={{
             display: "flex",
@@ -551,6 +551,7 @@ const IssueManagement: React.FC = () => {
               form.resetFields();
               setIsModalVisible(true);
             }}
+            className="animate-scale-in"
           >
             Add Issue
           </Button>
@@ -559,7 +560,7 @@ const IssueManagement: React.FC = () => {
         {/* Stats Cards */}
         <Row className="issue-stats" gutter={16} style={{ marginBottom: "24px" }}>
           <Col xs={24} sm={6}>
-            <Card>
+            <Card className="animate-scale-in">
               <Statistic
                 title="Total Issues"
                 value={stats.total}
@@ -569,7 +570,7 @@ const IssueManagement: React.FC = () => {
             </Card>
           </Col>
           <Col xs={24} sm={6}>
-            <Card>
+            <Card className="animate-scale-in" style={{ animationDelay: "0.1s" }}>
               <Statistic
                 title="In Progress"
                 value={stats.inProgress}
@@ -579,7 +580,7 @@ const IssueManagement: React.FC = () => {
             </Card>
           </Col>
           <Col xs={24} sm={6}>
-            <Card>
+            <Card className="animate-scale-in" style={{ animationDelay: "0.2s" }}>
               <Statistic
                 title="Resolved"
                 value={stats.resolved}
@@ -589,7 +590,7 @@ const IssueManagement: React.FC = () => {
             </Card>
           </Col>
           <Col xs={24} sm={6}>
-            <Card>
+            <Card className="animate-scale-in" style={{ animationDelay: "0.3s" }}>
               <Statistic
                 title="Critical"
                 value={stats.critical}
@@ -601,7 +602,7 @@ const IssueManagement: React.FC = () => {
         </Row>
 
         {/* Filters */}
-        <Card className="issue-filters" style={{ marginBottom: "24px" }}>
+        <Card className="issue-filters animate-slide-up" style={{ marginBottom: "24px" }}>
           <Row gutter={16} align="middle">
             <Col flex="1">
               <Input.Search
@@ -669,7 +670,7 @@ const IssueManagement: React.FC = () => {
       </div>
 
       {/* Issues Table */}
-      <Card className="issue-table">
+      <Card className="issue-table animate-slide-up" style={{ animationDelay: "0.1s" }}>
         <Table
           columns={columns}
           dataSource={filteredIssues}
