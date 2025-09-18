@@ -1,19 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   Table,
   Button,
   Space,
   Input,
-  Select,
-  Checkbox,
   Dropdown,
-  Tag,
   Tooltip,
-  Popconfirm,
-  message,
   Typography,
-  Card
-} from 'antd';
+  Card,
+} from "antd";
 import {
   SearchOutlined,
   FilterOutlined,
@@ -22,13 +17,13 @@ import {
   MoreOutlined,
   DeleteOutlined,
   EditOutlined,
-  EyeOutlined
-} from '@ant-design/icons';
-import type { TableColumnsType, TableProps } from 'antd';
+  EyeOutlined,
+} from "@ant-design/icons";
+import type { TableColumnsType, TableProps } from "antd";
 
 const { Text } = Typography;
 
-interface DataTableProps extends Omit<TableProps<any>, 'columns' | 'title'> {
+interface DataTableProps extends Omit<TableProps<any>, "columns" | "title"> {
   data: any[];
   columns: TableColumnsType<any>;
   searchable?: boolean;
@@ -76,7 +71,7 @@ const DataTable: React.FC<DataTableProps> = ({
   ...tableProps
 }) => {
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
-  const [searchText, setSearchText] = useState('');
+  const [searchText, setSearchText] = useState("");
   const [filteredData, setFilteredData] = useState(data);
 
   // Search functionality
@@ -87,10 +82,10 @@ const DataTable: React.FC<DataTableProps> = ({
       return;
     }
 
-    const filtered = data.filter(item =>
-      Object.values(item).some(val =>
-        String(val).toLowerCase().includes(value.toLowerCase())
-      )
+    const filtered = data.filter((item) =>
+      Object.values(item).some((val) =>
+        String(val).toLowerCase().includes(value.toLowerCase()),
+      ),
     );
     setFilteredData(filtered);
   };
@@ -100,53 +95,56 @@ const DataTable: React.FC<DataTableProps> = ({
     setSelectedRowKeys(newSelectedRowKeys);
   };
 
-  const rowSelection = selectable || bulkActions ? {
-    selectedRowKeys,
-    onChange: onSelectChange,
-    showSizeChanger: true,
-    showQuickJumper: true,
-  } : undefined;
+  const rowSelection =
+    selectable || bulkActions
+      ? {
+          selectedRowKeys,
+          onChange: onSelectChange,
+          showSizeChanger: true,
+          showQuickJumper: true,
+        }
+      : undefined;
 
   // Enhanced columns with actions
   const enhancedColumns = [...columns];
-  
+
   if (actions) {
     enhancedColumns.push({
-      title: 'Actions',
-      key: 'actions',
+      title: "Actions",
+      key: "actions",
       width: 120,
-      align: 'center',
+      align: "center",
       render: (_, record) => {
         const menuItems = [];
-        
+
         if (actions.view) {
           menuItems.push({
-            key: 'view',
-            label: 'View',
+            key: "view",
+            label: "View",
             icon: <EyeOutlined />,
             onClick: () => actions.view!(record),
           });
         }
-        
+
         if (actions.edit) {
           menuItems.push({
-            key: 'edit',
-            label: 'Edit',
+            key: "edit",
+            label: "Edit",
             icon: <EditOutlined />,
             onClick: () => actions.edit!(record),
           });
         }
-        
+
         if (actions.delete) {
           menuItems.push({
-            key: 'delete',
-            label: 'Delete',
+            key: "delete",
+            label: "Delete",
             icon: <DeleteOutlined />,
             danger: true,
             onClick: () => actions.delete!(record),
           });
         }
-        
+
         if (actions.custom) {
           actions.custom.forEach((action, index) => {
             menuItems.push({
@@ -180,13 +178,13 @@ const DataTable: React.FC<DataTableProps> = ({
           <Dropdown
             menu={{ items: menuItems }}
             placement="bottomRight"
-            trigger={['click']}
+            trigger={["click"]}
           >
             <Button
               type="text"
               size="small"
               icon={<MoreOutlined />}
-              style={{ padding: '4px' }}
+              style={{ padding: "4px" }}
             />
           </Dropdown>
         );
@@ -194,46 +192,59 @@ const DataTable: React.FC<DataTableProps> = ({
     });
   }
 
-  const selectedRows = data.filter(item => selectedRowKeys.includes(item.key || item.id));
+  const selectedRows = data.filter((item) =>
+    selectedRowKeys.includes(item.key || item.id),
+  );
 
   return (
     <Card
       className="data-table-card animate-fade-in"
       style={{
-        borderRadius: 'var(--border-radius-lg)',
-        boxShadow: 'var(--shadow-sm)',
-        border: '1px solid var(--color-gray-200)',
+        borderRadius: "12px",
+        boxShadow: "0 1px 3px 0 rgba(0, 0, 0, 0.1)",
+        border: "1px solid #e2e8f0",
       }}
       bodyStyle={{ padding: 0 }}
     >
       {/* Table Header */}
       <div
         style={{
-          padding: 'var(--spacing-6)',
-          borderBottom: '1px solid var(--color-gray-100)',
-          background: 'var(--color-gray-50)',
+          padding: "24px",
+          borderBottom: "1px solid #f1f5f9",
+          background: "#f8fafc",
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "flex-start",
+          }}
+        >
           <div>
             {title && (
-              <h3 style={{ 
-                margin: 0, 
-                marginBottom: subtitle ? 'var(--spacing-1)' : 0,
-                fontSize: 'var(--font-size-lg)',
-                fontWeight: 'var(--font-weight-semibold)',
-                color: 'var(--color-text-primary)'
-              }}>
+              <h3
+                style={{
+                  margin: 0,
+                  marginBottom: subtitle ? "4px" : 0,
+                  fontSize: "18px",
+                  fontWeight: "600",
+                  color: "#1e293b",
+                }}
+              >
                 {title}
               </h3>
             )}
             {subtitle && (
-              <Text type="secondary" style={{ fontSize: 'var(--font-size-sm)' }}>
+              <Text
+                type="secondary"
+                style={{ fontSize: "14px" }}
+              >
                 {subtitle}
               </Text>
             )}
           </div>
-          
+
           <Space>
             {searchable && (
               <Input
@@ -245,13 +256,13 @@ const DataTable: React.FC<DataTableProps> = ({
                 allowClear
               />
             )}
-            
+
             {filterable && (
               <Button icon={<FilterOutlined />} type="text">
                 Filters
               </Button>
             )}
-            
+
             {onRefresh && (
               <Tooltip title="Refresh">
                 <Button
@@ -262,7 +273,7 @@ const DataTable: React.FC<DataTableProps> = ({
                 />
               </Tooltip>
             )}
-            
+
             {exportable && (
               <Tooltip title="Export">
                 <Button
@@ -274,23 +285,29 @@ const DataTable: React.FC<DataTableProps> = ({
             )}
           </Space>
         </div>
-        
+
         {/* Bulk Actions */}
         {bulkActions && selectedRowKeys.length > 0 && (
           <div
             style={{
-              marginTop: 'var(--spacing-4)',
-              padding: 'var(--spacing-3)',
-              background: 'var(--color-primary-50)',
-              borderRadius: 'var(--border-radius-md)',
-              border: '1px solid var(--color-primary-200)',
+              marginTop: "16px",
+              padding: "12px",
+              background: "#eff6ff",
+              borderRadius: "8px",
+              border: "1px solid #bfdbfe",
             }}
           >
             <Space>
-              <Text style={{ color: 'var(--color-primary)' }}>
+              <Text style={{ color: "#2563eb" }}>
                 {selectedRowKeys.length} items selected
               </Text>
-              <div style={{ height: '16px', width: '1px', background: 'var(--color-primary-300)' }} />
+              <div
+                style={{
+                  height: "16px",
+                  width: "1px",
+                  background: "#93c5fd",
+                }}
+              />
               {bulkActions.map((action, index) => (
                 <Button
                   key={index}
@@ -299,9 +316,11 @@ const DataTable: React.FC<DataTableProps> = ({
                   icon={action.icon}
                   danger={action.danger}
                   onClick={() => action.onClick(selectedRows)}
-                  style={{ 
-                    padding: '0 var(--spacing-2)',
-                    color: action.danger ? 'var(--color-error)' : 'var(--color-primary)'
+                  style={{
+                    padding: "0 8px",
+                    color: action.danger
+                      ? "#dc2626"
+                      : "#2563eb",
                   }}
                 >
                   {action.label}
@@ -311,9 +330,13 @@ const DataTable: React.FC<DataTableProps> = ({
           </div>
         )}
       </div>
-      
+
       {/* Table */}
-      <div style={{ padding: 'var(--spacing-6) var(--spacing-6) var(--spacing-4)' }}>
+      <div
+        style={{
+          padding: "24px 24px 16px",
+        }}
+      >
         <Table
           {...tableProps}
           columns={enhancedColumns}
@@ -325,14 +348,14 @@ const DataTable: React.FC<DataTableProps> = ({
             showQuickJumper: true,
             showTotal: (total, range) =>
               `${range[0]}-${range[1]} of ${total} items`,
-            pageSizeOptions: ['10', '20', '50', '100'],
+            pageSizeOptions: ["10", "20", "50", "100"],
             defaultPageSize: 20,
-            size: 'default',
+            size: "default",
           }}
-          scroll={{ x: 'max-content' }}
+          scroll={{ x: "max-content" }}
           style={{
-            '--table-border-radius': 'var(--border-radius-md)',
-          } as React.CSSProperties}
+            borderRadius: "8px",
+          }}
         />
       </div>
     </Card>

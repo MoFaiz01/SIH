@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clear Authentication</title>
+</head>
+<body>
+    <h2>Clear Authentication Data</h2>
+    <button onclick="clearAuth()">Clear Authentication</button>
+    <p id="message"></p>
+    
+    <script>
+        function clearAuth() {
+            localStorage.removeItem('admin_token');
+            localStorage.removeItem('admin_user');
+            localStorage.removeItem('rememberLogin');
+            document.getElementById('message').innerHTML = 'Authentication data cleared! <a href="/">Go to app</a>';
+        }
+        
+        // Show current auth status
+        window.onload = function() {
+            const token = localStorage.getItem('admin_token');
+            const user = localStorage.getItem('admin_user');
+            const status = token ? 'Logged in' : 'Not logged in';
+            document.getElementById('message').innerHTML = 'Current status: ' + status;
+        }
+    </script>
+</body>
+</html>

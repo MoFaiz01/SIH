@@ -1,0 +1,55 @@
+/* ReportsPage specific styles */
+
+.reports-page {
+  display: block;
+}
+
+/* Header */
+.reports-page .page-header {
+  margin-bottom: var(--spacing-4);
+}
+
+/* Stats cards */
+.reports-stats .ant-card {
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--color-gray-200);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.reports-stats .ant-card.hover-lift:hover,
+.reports-table .ant-card.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Filters */
+.reports-filters .ant-card {
+  border-radius: var(--border-radius-lg);
+}
+
+/* Table polish */
+.reports-table .ant-table {
+  border-radius: var(--border-radius-lg);
+}
+
+.reports-table .ant-table-thead > tr > th {
+  background: var(--color-gray-100) !important;
+}
+
+/* Drawer details */
+.reports-drawer .ant-card {
+  border-radius: var(--border-radius-md);
+}
+
+/* Image thumbs */
+.reports-images .ant-image-img {
+  border-radius: var(--border-radius-md);
+}
+
+/* Dark theme adjustments */
+body.dark-theme .reports-stats .ant-card,
+body.dark-theme .reports-table .ant-table,
+body.dark-theme .reports-filters .ant-card {
+  border-color: var(--color-dark-border);
+}

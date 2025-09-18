@@ -1,10 +1,15 @@
-import React, { useState, useEffect } from 'react';
-import { Form, Input, Button, Checkbox, Typography, Spin } from 'antd';
-import { UserOutlined, LockOutlined, EyeInvisibleOutlined, EyeTwoTone } from '@ant-design/icons';
-import { useNavigate, useLocation } from 'react-router-dom';
-import authService from '../../services/auth';
-import { LoginRequest } from '../../types/api';
-import './LoginPage.css';
+import React, { useState } from "react";
+import { Form, Input, Button, Checkbox, Typography, Tooltip } from "antd";
+import {
+  UserOutlined,
+  LockOutlined,
+  EyeInvisibleOutlined,
+  EyeTwoTone,
+} from "@ant-design/icons";
+import { useNavigate, useLocation } from "react-router-dom";
+import authService from "../../services/auth";
+import { LoginRequest } from "../../types/api";
+import "./LoginPage.css";
 
 const { Title, Text } = Typography;
 
@@ -12,31 +17,39 @@ const LoginPage: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [rememberMe, setRememberMe] = useState(false);
+
+  const [form] = Form.useForm();
   const navigate = useNavigate();
   const location = useLocation();
 
-  const from = (location.state as any)?.from?.pathname || '/dashboard';
+  const from = (location.state as any)?.from?.pathname || "/dashboard";
 
   const onFinish = async (values: LoginRequest) => {
     setLoading(true);
     setError(null);
 
     try {
+      // Call login API. Token and user are stored internally by authService/tokenManager.
       await authService.login(values);
-      if (rememberMe) {
-        localStorage.setItem('rememberLogin', 'true');
-      }
+
       navigate(from, { replace: true });
     } catch (err: any) {
-      setError(err.message);
+      setError(err?.response?.data?.message || err.message || "Login failed.");
     } finally {
       setLoading(false);
     }
   };
 
   const handleForgotPassword = () => {
-    // Add your forgot password logic here
-    console.log('Forgot password clicked');
+    navigate("/forgot-password");
+  };
+
+  // Autofill demo credentials
+  const fillDemoCredentials = () => {
+    form.setFieldsValue({
+      email: "admin@lokdrishti.com",
+      password: "admin123",
+    });
   };
 
   return (
@@ -44,8 +57,8 @@ const LoginPage: React.FC = () => {
       {/* Subtle background noise texture */}
       <div className="noise-overlay"></div>
 
-      <div className="login-form">
-        {/* Simple logo and title */}
+      <div className="login-form reveal-on-scroll in-view">
+        {/* Header */}
         <div className="header">
           <div className="logo">
             <div className="logo-icon">🔐</div>
@@ -53,33 +66,30 @@ const LoginPage: React.FC = () => {
           <Title level={1} className="title">
             Welcome Back
           </Title>
-          <Text className="subtitle">
-            Sign in to your account
-          </Text>
+          <Text className="subtitle">Sign in to your account</Text>
         </div>
 
-        {error && (
-          <div className="error-message">
-            {error}
-          </div>
-        )}
+        {error && <div className="error-message">{error}</div>}
 
         <Form
+          form={form}
           name="login"
           onFinish={onFinish}
           autoComplete="off"
           layout="vertical"
         >
+          {/* Email */}
           <Form.Item
             name="email"
             rules={[
-              { required: true, message: 'Email is required' },
-              { type: 'email', message: 'Please enter a valid email' }
+              { required: true, message: "Email is required" },
+              { type: "email", message: "Please enter a valid email" },
             ]}
           >
             <div className="input-group">
               <UserOutlined className="input-icon" />
-              <Input 
+              <Input
+                aria-label="Email"
                 placeholder="Enter your email"
                 className="modern-input"
                 size="large"
@@ -88,34 +98,39 @@ const LoginPage: React.FC = () => {
             </div>
           </Form.Item>
 
+          {/* Password */}
           <Form.Item
             name="password"
-            rules={[
-              { required: true, message: 'Password is required' }
-            ]}
+            rules={[{ required: true, message: "Password is required" }]}
           >
             <div className="input-group">
               <LockOutlined className="input-icon" />
-              <Input.Password
-                placeholder="Enter your password"
-                className="modern-input"
-                size="large"
-                iconRender={(visible) => (visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />)}
-              />
+              <Tooltip title="Show / Hide password">
+                <Input.Password
+                  aria-label="Password"
+                  placeholder="Enter your password"
+                  className="modern-input"
+                  size="large"
+                  iconRender={(visible) =>
+                    visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />
+                  }
+                />
+              </Tooltip>
               <div className="input-border"></div>
             </div>
           </Form.Item>
 
+          {/* Options */}
           <div className="form-options">
-            <Checkbox 
+            <Checkbox
               checked={rememberMe}
               onChange={(e) => setRememberMe(e.target.checked)}
               className="remember-checkbox"
             >
               Remember me
             </Checkbox>
-            <button 
-              type="button" 
+            <button
+              type="button"
               onClick={handleForgotPassword}
               className="forgot-link"
             >
@@ -123,6 +138,7 @@ const LoginPage: React.FC = () => {
             </button>
           </div>
 
+          {/* Submit */}
           <Form.Item>
             <Button
               type="primary"
@@ -138,14 +154,15 @@ const LoginPage: React.FC = () => {
                   <span>Signing in...</span>
                 </div>
               ) : (
-                'Sign In'
+                "Sign In"
               )}
             </Button>
           </Form.Item>
         </Form>
 
-        <div className="demo-credentials">
-          <Text className="demo-title">Demo Credentials</Text>
+        {/* Demo credentials */}
+        <div className="demo-credentials reveal-on-scroll" onClick={fillDemoCredentials}>
+          <Text className="demo-title">Demo Credentials (click to autofill)</Text>
           <div className="credential-row">
             <span>Email:</span>
             <span>admin@lokdrishti.com</span>

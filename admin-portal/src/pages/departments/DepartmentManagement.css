@@ -1,0 +1,60 @@
+/* DepartmentManagement specific styles */
+
+.department-page {
+  display: block;
+}
+
+/* Header area */
+.department-page .page-header {
+  margin-bottom: var(--spacing-4);
+}
+
+.department-page .header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-3);
+}
+
+/* Stats cards */
+.department-stats .ant-card {
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--color-gray-200);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Filters card */
+.department-filters .ant-card {
+  border-radius: var(--border-radius-lg);
+}
+
+/* Table polish */
+.department-table .ant-table {
+  border-radius: var(--border-radius-lg);
+}
+
+.department-table .ant-table-thead > tr > th {
+  background: var(--color-gray-100) !important;
+}
+
+/* Drawer details */
+.department-drawer .ant-descriptions-view {
+  border-radius: var(--border-radius-md);
+}
+
+/* Modal form spacing */
+.department-modal .ant-form-item {
+  margin-bottom: 14px;
+}
+
+/* Quick tag list style */
+.department-tags .ant-tag {
+  margin-bottom: 4px;
+}
+
+/* Dark theme adjustments */
+body.dark-theme .department-stats .ant-card,
+body.dark-theme .department-table .ant-table,
+body.dark-theme .department-filters .ant-card {
+  border-color: var(--color-dark-border);
+}

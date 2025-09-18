@@ -1,0 +1,54 @@
+/* IssueManagement specific styles */
+
+.issue-page {
+  display: block;
+}
+
+/* Header area */
+.issue-page .page-header {
+  margin-bottom: var(--spacing-4);
+}
+
+/* Stats cards */
+.issue-stats .ant-card {
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--color-gray-200);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Filters card */
+.issue-filters .ant-card {
+  border-radius: var(--border-radius-lg);
+}
+
+/* Table polish */
+.issue-table .ant-table {
+  border-radius: var(--border-radius-lg);
+}
+
+.issue-table .ant-table-thead > tr > th {
+  background: var(--color-gray-100) !important;
+}
+
+/* Drawer details */
+.issue-drawer .ant-descriptions-view {
+  border-radius: var(--border-radius-md);
+}
+
+/* Modal form spacing */
+.issue-modal .ant-form-item {
+  margin-bottom: 14px;
+}
+
+/* Attachments grid */
+.issue-attachments .ant-card {
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+}
+
+/* Dark theme adjustments */
+body.dark-theme .issue-stats .ant-card,
+body.dark-theme .issue-table .ant-table,
+body.dark-theme .issue-filters .ant-card {
+  border-color: var(--color-dark-border);
+}

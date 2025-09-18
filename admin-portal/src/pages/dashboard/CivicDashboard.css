@@ -1,0 +1,112 @@
+/* CivicDashboard specific styles */
+
+.civic-dashboard {
+  display: block;
+}
+
+/* Section spacing */
+.civic-dashboard .section {
+  margin-bottom: var(--spacing-6);
+}
+
+/* Dashboard cards */
+.dashboard-card {
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--color-gray-200);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.dashboard-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Stats cards (top row) */
+.stats-card {
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.stats-card .stats-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+/* Alerts row */
+.civic-dashboard .ant-alert {
+  border-radius: var(--border-radius-md);
+}
+
+/* Recharts tooltip override for better contrast */
+.recharts-default-tooltip {
+  border-radius: var(--border-radius-md) !important;
+  border: 1px solid var(--color-gray-200) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* Recent Issues list */
+.civic-dashboard .ant-list-item {
+  border-radius: var(--border-radius-md);
+}
+
+/* Quick actions tiles */
+.quick-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quick-actions .tile {
+  padding: 16px;
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quick-actions .tile:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-50);
+  transform: translateY(-1px);
+}
+
+.quick-actions .tile .icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: var(--color-primary-50);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Table tweaks */
+.civic-dashboard .ant-table-wrapper .ant-table {
+  border-radius: var(--border-radius-md);
+}
+
+.civic-dashboard .ant-table-thead > tr > th {
+  background: var(--color-gray-100) !important;
+}
+
+/* Dark mode adjustments */
+body.dark-theme .dashboard-card,
+body.dark-theme .stats-card {
+  border-color: var(--color-dark-border);
+}
+
+body.dark-theme .recharts-default-tooltip {
+  background: var(--color-dark-bg-secondary) !important;
+  border-color: var(--color-dark-border) !important;
+}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   Card,
   Row,
@@ -11,29 +11,23 @@ import {
   Tag,
   Button,
   Statistic,
-  Timeline,
   Badge,
-  Tooltip,
-  Tabs,
   Alert,
   Table,
   Select,
   DatePicker,
-} from 'antd';
+} from "antd";
 import {
   AlertOutlined,
   CheckCircleOutlined,
   ClockCircleOutlined,
-  WarningOutlined,
   TeamOutlined,
   BankOutlined,
   ArrowUpOutlined,
   ArrowDownOutlined,
   EyeOutlined,
-  FilterOutlined,
   SyncOutlined,
   DownloadOutlined,
-  PhoneOutlined,
   EnvironmentOutlined,
   CalendarOutlined,
   UserOutlined,
@@ -43,14 +37,10 @@ import {
   ThunderboltOutlined,
   HeartOutlined,
   BuildOutlined,
-} from '@ant-design/icons';
+} from "@ant-design/icons";
 import {
-  LineChart,
-  Line,
   AreaChart,
   Area,
-  BarChart,
-  Bar,
   PieChart,
   Pie,
   Cell,
@@ -58,17 +48,49 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip as RechartsTooltip,
-  Legend,
   ResponsiveContainer,
-} from 'recharts';
-import { StatsSkeleton, ChartSkeleton, TableSkeleton } from '../../components/ui/Skeleton';
-import DataTable from '../../components/ui/DataTable';
-import Toast from '../../components/ui/Toast';
-import { CivicIssue, DashboardStats, IssueCategory } from '../../types/civic';
+} from "recharts";
+import {
+  StatsSkeleton,
+  ChartSkeleton,
+  TableSkeleton,
+} from "../../components/ui/Skeleton";
+import Toast from "../../components/ui/Toast";
+import "./CivicDashboard.css";
 
 const { Title, Text } = Typography;
-const { TabPane } = Tabs;
 const { RangePicker } = DatePicker;
+
+// Define types locally since they're not imported
+interface DashboardStats {
+  totalIssues: number;
+  pendingIssues: number;
+  resolvedIssues: number;
+  criticalIssues: number;
+  totalCitizens: number;
+  activeDepartments: number;
+  averageResolutionTime: number;
+  citizenSatisfactionRating: number;
+  issuesByCategory: Array<{
+    category: string;
+    count: number;
+    color: string;
+  }>;
+  issuesByStatus: Array<{
+    status: string;
+    count: number;
+    color: string;
+  }>;
+  recentIssues: any[];
+  departmentPerformance: Array<{
+    departmentId: string;
+    name: string;
+    totalIssues: number;
+    resolvedIssues: number;
+    avgResolutionTime: number;
+    rating: number;
+  }>;
+}
 
 // Mock data for civic issues dashboard
 const dashboardStats: DashboardStats = {
@@ -81,74 +103,114 @@ const dashboardStats: DashboardStats = {
   averageResolutionTime: 72, // hours
   citizenSatisfactionRating: 4.2,
   issuesByCategory: [
-    { category: 'road_and_transport' as IssueCategory, count: 687, color: '#FF6B35' },
-    { category: 'water_supply' as IssueCategory, count: 523, color: '#2563eb' },
-    { category: 'electricity' as IssueCategory, count: 412, color: '#f59e0b' },
-    { category: 'sanitation' as IssueCategory, count: 345, color: '#16a34a' },
-    { category: 'street_lighting' as IssueCategory, count: 278, color: '#8b5cf6' },
-    { category: 'public_health' as IssueCategory, count: 234, color: '#ef4444' },
-    { category: 'drainage' as IssueCategory, count: 198, color: '#06b6d4' },
-    { category: 'environment' as IssueCategory, count: 170, color: '#84cc16' },
+    {
+      category: "road_and_transport",
+      count: 687,
+      color: "#FF6B35",
+    },
+    { category: "water_supply", count: 523, color: "#2563eb" },
+    { category: "electricity", count: 412, color: "#f59e0b" },
+    { category: "sanitation", count: 345, color: "#16a34a" },
+    {
+      category: "street_lighting",
+      count: 278,
+      color: "#8b5cf6",
+    },
+    {
+      category: "public_health",
+      count: 234,
+      color: "#ef4444",
+    },
+    { category: "drainage", count: 198, color: "#06b6d4" },
+    { category: "environment", count: 170, color: "#84cc16" },
   ],
   issuesByStatus: [
-    { status: 'submitted', count: 156, color: '#94a3b8' },
-    { status: 'acknowledged', count: 89, color: '#3b82f6' },
-    { status: 'in_progress', count: 97, color: '#f59e0b' },
-    { status: 'resolved', count: 2234, color: '#22c55e' },
-    { status: 'closed', count: 248, color: '#64748b' },
-    { status: 'rejected', count: 23, color: '#ef4444' },
+    { status: "submitted", count: 156, color: "#94a3b8" },
+    { status: "acknowledged", count: 89, color: "#3b82f6" },
+    { status: "in_progress", count: 97, color: "#f59e0b" },
+    { status: "resolved", count: 2234, color: "#22c55e" },
+    { status: "closed", count: 248, color: "#64748b" },
+    { status: "rejected", count: 23, color: "#ef4444" },
   ],
   recentIssues: [],
   departmentPerformance: [
-    { departmentId: '1', name: 'Public Works Department', totalIssues: 687, resolvedIssues: 623, avgResolutionTime: 68, rating: 4.5 },
-    { departmentId: '2', name: 'Water Supply Department', totalIssues: 523, resolvedIssues: 487, avgResolutionTime: 45, rating: 4.8 },
-    { departmentId: '3', name: 'Electricity Board', totalIssues: 412, resolvedIssues: 389, avgResolutionTime: 52, rating: 4.3 },
-    { departmentId: '4', name: 'Sanitation Department', totalIssues: 345, resolvedIssues: 312, avgResolutionTime: 38, rating: 4.6 },
+    {
+      departmentId: "1",
+      name: "Public Works Department",
+      totalIssues: 687,
+      resolvedIssues: 623,
+      avgResolutionTime: 68,
+      rating: 4.5,
+    },
+    {
+      departmentId: "2",
+      name: "Water Supply Department",
+      totalIssues: 523,
+      resolvedIssues: 487,
+      avgResolutionTime: 45,
+      rating: 4.8,
+    },
+    {
+      departmentId: "3",
+      name: "Electricity Board",
+      totalIssues: 412,
+      resolvedIssues: 389,
+      avgResolutionTime: 52,
+      rating: 4.3,
+    },
+    {
+      departmentId: "4",
+      name: "Sanitation Department",
+      totalIssues: 345,
+      resolvedIssues: 312,
+      avgResolutionTime: 38,
+      rating: 4.6,
+    },
   ],
 };
 
 const trendData = [
-  { name: 'Jan', submitted: 245, resolved: 198, pending: 47 },
-  { name: 'Feb', submitted: 312, resolved: 267, pending: 45 },
-  { name: 'Mar', submitted: 289, resolved: 241, pending: 48 },
-  { name: 'Apr', submitted: 367, resolved: 334, pending: 33 },
-  { name: 'May', submitted: 298, resolved: 278, pending: 20 },
-  { name: 'Jun', submitted: 334, resolved: 298, pending: 36 },
+  { name: "Jan", submitted: 245, resolved: 198, pending: 47 },
+  { name: "Feb", submitted: 312, resolved: 267, pending: 45 },
+  { name: "Mar", submitted: 289, resolved: 241, pending: 48 },
+  { name: "Apr", submitted: 367, resolved: 334, pending: 33 },
+  { name: "May", submitted: 298, resolved: 278, pending: 20 },
+  { name: "Jun", submitted: 334, resolved: 298, pending: 36 },
 ];
 
 const recentIssues = [
   {
-    id: 'CIV2024001',
-    title: 'Pothole on Main Street near City Hall',
-    category: 'road_and_transport',
-    priority: 'high',
-    status: 'acknowledged',
-    citizen: 'राम प्रकाश शर्मा',
-    location: 'Main Street, Ward 12, Mumbai',
-    submissionDate: '2024-01-15T10:30:00Z',
-    department: 'Public Works Department',
+    id: "CIV2024001",
+    title: "Pothole on Main Street near City Hall",
+    category: "road_and_transport",
+    priority: "high",
+    status: "acknowledged",
+    citizen: "राम प्रकाश शर्मा",
+    location: "Main Street, Ward 12, Mumbai",
+    submissionDate: "2024-01-15T10:30:00Z",
+    department: "Public Works Department",
   },
   {
-    id: 'CIV2024002',
-    title: 'Water leakage in residential area',
-    category: 'water_supply',
-    priority: 'critical',
-    status: 'in_progress',
-    citizen: 'सुनीता देवी',
-    location: 'Sector 15, New Delhi',
-    submissionDate: '2024-01-15T09:15:00Z',
-    department: 'Water Supply Department',
+    id: "CIV2024002",
+    title: "Water leakage in residential area",
+    category: "water_supply",
+    priority: "critical",
+    status: "in_progress",
+    citizen: "सुनीता देवी",
+    location: "Sector 15, New Delhi",
+    submissionDate: "2024-01-15T09:15:00Z",
+    department: "Water Supply Department",
   },
   {
-    id: 'CIV2024003',
-    title: 'Street lights not working',
-    category: 'street_lighting',
-    priority: 'medium',
-    status: 'submitted',
-    citizen: 'अमित कुमार',
-    location: 'MG Road, Pune',
-    submissionDate: '2024-01-15T08:45:00Z',
-    department: 'Electricity Board',
+    id: "CIV2024003",
+    title: "Street lights not working",
+    category: "street_lighting",
+    priority: "medium",
+    status: "submitted",
+    citizen: "अमित कुमार",
+    location: "MG Road, Pune",
+    submissionDate: "2024-01-15T08:45:00Z",
+    department: "Electricity Board",
   },
 ];
 
@@ -166,30 +228,42 @@ const categoryIcons = {
 
 const getPriorityColor = (priority: string) => {
   switch (priority) {
-    case 'critical': return '#ef4444';
-    case 'high': return '#f59e0b';
-    case 'medium': return '#3b82f6';
-    case 'low': return '#22c55e';
-    default: return '#94a3b8';
+    case "critical":
+      return "#ef4444";
+    case "high":
+      return "#f59e0b";
+    case "medium":
+      return "#3b82f6";
+    case "low":
+      return "#22c55e";
+    default:
+      return "#94a3b8";
   }
 };
 
 const getStatusColor = (status: string) => {
   switch (status) {
-    case 'resolved': return 'success';
-    case 'in_progress': return 'processing';
-    case 'acknowledged': return 'default';
-    case 'submitted': return 'warning';
-    case 'closed': return 'default';
-    case 'rejected': return 'error';
-    default: return 'default';
+    case "resolved":
+      return "success";
+    case "in_progress":
+      return "processing";
+    case "acknowledged":
+      return "default";
+    case "submitted":
+      return "warning";
+    case "closed":
+      return "default";
+    case "rejected":
+      return "error";
+    default:
+      return "default";
   }
 };
 
 const CivicDashboard: React.FC = () => {
   const [loading, setLoading] = useState(true);
-  const [timeRange, setTimeRange] = useState('7d');
-  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [timeRange, setTimeRange] = useState("7d");
+  const [selectedCategory, setSelectedCategory] = useState("all");
 
   useEffect(() => {
     // Simulate loading
@@ -198,49 +272,49 @@ const CivicDashboard: React.FC = () => {
   }, []);
 
   const handleExport = () => {
-    Toast.success('Export started', 'Civic issues data is being exported...');
+    Toast.success("Export started", "Civic issues data is being exported...");
   };
 
   const handleRefresh = () => {
     setLoading(true);
     setTimeout(() => {
       setLoading(false);
-      Toast.success('Data refreshed', 'Dashboard data has been updated');
+      Toast.success("Data refreshed", "Dashboard data has been updated");
     }, 1000);
   };
 
   const quickActions = [
     {
-      title: 'View All Issues',
-      description: 'Browse and manage civic issues',
+      title: "View All Issues",
+      description: "Browse and manage civic issues",
       icon: <AlertOutlined />,
-      onClick: () => window.location.href = '/issues',
+      onClick: () => (window.location.href = "/issues"),
     },
     {
-      title: 'Citizens',
-      description: 'Manage citizen accounts',
+      title: "Citizens",
+      description: "Manage citizen accounts",
       icon: <TeamOutlined />,
-      onClick: () => window.location.href = '/citizens',
+      onClick: () => (window.location.href = "/citizens"),
     },
     {
-      title: 'Departments',
-      description: 'Monitor department performance',
+      title: "Departments",
+      description: "Monitor department performance",
       icon: <BankOutlined />,
-      onClick: () => window.location.href = '/departments',
+      onClick: () => (window.location.href = "/departments"),
     },
     {
-      title: 'Geographic View',
-      description: 'View issues on map',
+      title: "Geographic View",
+      description: "View issues on map",
       icon: <EnvironmentOutlined />,
-      onClick: () => window.location.href = '/map',
+      onClick: () => (window.location.href = "/map"),
     },
   ];
 
   if (loading) {
     return (
-      <div style={{ padding: 'var(--spacing-6)' }}>
+      <div style={{ padding: "24px" }}>
         <StatsSkeleton count={4} />
-        <div style={{ marginTop: 'var(--spacing-6)' }}>
+        <div style={{ marginTop: "24px" }}>
           <Row gutter={[24, 24]}>
             <Col span={16}>
               <ChartSkeleton height={300} />
@@ -250,7 +324,7 @@ const CivicDashboard: React.FC = () => {
             </Col>
           </Row>
         </div>
-        <div style={{ marginTop: 'var(--spacing-6)' }}>
+        <div style={{ marginTop: "24px" }}>
           <TableSkeleton />
         </div>
       </div>
@@ -258,15 +332,27 @@ const CivicDashboard: React.FC = () => {
   }
 
   return (
-    <div className="civic-dashboard animate-fade-in" style={{ padding: 'var(--spacing-6)' }}>
+    <div
+      className="civic-dashboard animate-fade-in"
+      style={{ padding: 24 }}
+    >
       {/* Header */}
-      <div style={{ marginBottom: 'var(--spacing-8)' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <div style={{ marginBottom: 32 }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "flex-start",
+          }}
+        >
           <div>
-            <Title level={1} style={{ margin: 0, marginBottom: 'var(--spacing-2)' }}>
+            <Title
+              level={1}
+              style={{ margin: 0, marginBottom: 8 }}
+            >
               समाधान Dashboard
             </Title>
-            <Text type="secondary" style={{ fontSize: 'var(--font-size-lg)' }}>
+            <Text type="secondary" style={{ fontSize: 16 }}>
               नागरिक शिकायत प्रबंधन सिस्टम • Civic Issue Management System
             </Text>
           </div>
@@ -279,16 +365,22 @@ const CivicDashboard: React.FC = () => {
               placeholder="Filter by category"
             >
               <Select.Option value="all">All Categories</Select.Option>
-              {dashboardStats.issuesByCategory.map(item => (
+              {dashboardStats.issuesByCategory.map((item) => (
                 <Select.Option key={item.category} value={item.category}>
-                  {item.category.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                  {item.category
+                    .replace(/_/g, " ")
+                    .replace(/\b\w/g, (l) => l.toUpperCase())}
                 </Select.Option>
               ))}
             </Select>
             <Button icon={<SyncOutlined />} type="text" onClick={handleRefresh}>
               Refresh
             </Button>
-            <Button icon={<DownloadOutlined />} type="primary" onClick={handleExport}>
+            <Button
+              icon={<DownloadOutlined />}
+              type="primary"
+              onClick={handleExport}
+            >
               Export
             </Button>
           </Space>
@@ -303,82 +395,138 @@ const CivicDashboard: React.FC = () => {
           type="error"
           showIcon
           action={
-            <Button size="small" danger onClick={() => window.location.href = '/issues?priority=critical'}>
+            <Button
+              size="small"
+              danger
+              onClick={() => (window.location.href = "/issues?priority=critical")}
+            >
               View Critical Issues
             </Button>
           }
-          style={{ marginBottom: 'var(--spacing-6)' }}
+          style={{ marginBottom: 24 }}
         />
       )}
 
       {/* Stats Cards */}
-      <Row gutter={[24, 24]} style={{ marginBottom: 'var(--spacing-8)' }}>
+      <Row gutter={[24, 24]} style={{ marginBottom: 32 }}>
         <Col xs={24} sm={12} lg={6}>
-          <div className="stats-card animate-scale-in">
-            <div className="stats-icon" style={{ background: 'var(--color-primary-50)', color: 'var(--color-primary)' }}>
-              <AlertOutlined />
+          <Card className="stats-card animate-scale-in">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <div
+                className="stats-icon"
+                style={{
+                  background: "#e6f7ff",
+                  color: "#1890ff",
+                  padding: '12px',
+                  borderRadius: '8px'
+                }}
+              >
+                <AlertOutlined style={{ fontSize: '20px' }} />
+              </div>
+              <div>
+                <div style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '4px' }}>
+                  {dashboardStats.totalIssues.toLocaleString()}
+                </div>
+                <div style={{ color: '#666', fontSize: '14px' }}>कुल शिकायतें • Total Issues</div>
+                <div style={{ color: '#52c41a', fontSize: '12px', marginTop: '4px' }}>
+                  <ArrowUpOutlined /> 12% from last month
+                </div>
+              </div>
             </div>
-            <div className="stats-value">{dashboardStats.totalIssues.toLocaleString()}</div>
-            <div className="stats-label">कुल शिकायतें • Total Issues</div>
-            <div className="stats-change positive">
-              <ArrowUpOutlined />
-              12% from last month
-            </div>
-          </div>
+          </Card>
         </Col>
 
         <Col xs={24} sm={12} lg={6}>
-          <div className="stats-card animate-scale-in" style={{ animationDelay: '0.1s' }}>
-            <div className="stats-icon" style={{ background: 'var(--color-warning-50)', color: 'var(--color-warning)' }}>
-              <ClockCircleOutlined />
+          <Card className="stats-card animate-scale-in" style={{ animationDelay: "0.1s" }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <div
+                className="stats-icon"
+                style={{
+                  background: "#fef3c7",
+                  color: "#f59e0b",
+                  padding: '12px',
+                  borderRadius: '8px'
+                }}
+              >
+                <ClockCircleOutlined style={{ fontSize: '20px' }} />
+              </div>
+              <div>
+                <div style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '4px' }}>
+                  {dashboardStats.pendingIssues.toLocaleString()}
+                </div>
+                <div style={{ color: '#666', fontSize: '14px' }}>लंबित शिकायतें • Pending Issues</div>
+                <div style={{ color: '#ef4444', fontSize: '12px', marginTop: '4px' }}>
+                  <ArrowDownOutlined /> 8% from last month
+                </div>
+              </div>
             </div>
-            <div className="stats-value">{dashboardStats.pendingIssues.toLocaleString()}</div>
-            <div className="stats-label">लंबित शिकायतें • Pending Issues</div>
-            <div className="stats-change negative">
-              <ArrowDownOutlined />
-              8% from last month
-            </div>
-          </div>
+          </Card>
         </Col>
 
         <Col xs={24} sm={12} lg={6}>
-          <div className="stats-card animate-scale-in" style={{ animationDelay: '0.2s' }}>
-            <div className="stats-icon" style={{ background: 'var(--color-success-50)', color: 'var(--color-success)' }}>
-              <CheckCircleOutlined />
+          <Card className="stats-card animate-scale-in" style={{ animationDelay: "0.2s" }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <div
+                className="stats-icon"
+                style={{
+                  background: "#dcfce7",
+                  color: "#22c55e",
+                  padding: '12px',
+                  borderRadius: '8px'
+                }}
+              >
+                <CheckCircleOutlined style={{ fontSize: '20px' }} />
+              </div>
+              <div>
+                <div style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '4px' }}>
+                  {dashboardStats.resolvedIssues.toLocaleString()}
+                </div>
+                <div style={{ color: '#666', fontSize: '14px' }}>हल की गई • Resolved Issues</div>
+                <div style={{ color: '#22c55e', fontSize: '12px', marginTop: '4px' }}>
+                  <ArrowUpOutlined /> 15% from last month
+                </div>
+              </div>
             </div>
-            <div className="stats-value">{dashboardStats.resolvedIssues.toLocaleString()}</div>
-            <div className="stats-label">हल की गई • Resolved Issues</div>
-            <div className="stats-change positive">
-              <ArrowUpOutlined />
-              15% from last month
-            </div>
-          </div>
+          </Card>
         </Col>
 
         <Col xs={24} sm={12} lg={6}>
-          <div className="stats-card animate-scale-in" style={{ animationDelay: '0.3s' }}>
-            <div className="stats-icon" style={{ background: 'var(--color-error-50)', color: 'var(--color-error)' }}>
-              <TeamOutlined />
+          <Card className="stats-card animate-scale-in" style={{ animationDelay: "0.3s" }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <div
+                className="stats-icon"
+                style={{
+                  background: "#dbeafe",
+                  color: "#3b82f6",
+                  padding: '12px',
+                  borderRadius: '8px'
+                }}
+              >
+                <TeamOutlined style={{ fontSize: '20px' }} />
+              </div>
+              <div>
+                <div style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '4px' }}>
+                  {dashboardStats.totalCitizens.toLocaleString()}
+                </div>
+                <div style={{ color: '#666', fontSize: '14px' }}>नागरिक • Citizens</div>
+                <div style={{ color: '#22c55e', fontSize: '12px', marginTop: '4px' }}>
+                  <ArrowUpOutlined /> 5% from last month
+                </div>
+              </div>
             </div>
-            <div className="stats-value">{dashboardStats.totalCitizens.toLocaleString()}</div>
-            <div className="stats-label">नागरिक • Citizens</div>
-            <div className="stats-change positive">
-              <ArrowUpOutlined />
-              5% from last month
-            </div>
-          </div>
+          </Card>
         </Col>
       </Row>
 
       {/* Secondary Stats Row */}
-      <Row gutter={[24, 24]} style={{ marginBottom: 'var(--spacing-8)' }}>
+      <Row gutter={[24, 24]} style={{ marginBottom: 32 }}>
         <Col xs={24} sm={8}>
           <Card>
             <Statistic
               title="औसत समाधान समय • Avg Resolution Time"
               value={dashboardStats.averageResolutionTime}
               suffix="hours"
-              valueStyle={{ color: '#f59e0b' }}
+              valueStyle={{ color: "#f59e0b" }}
               prefix={<ClockCircleOutlined />}
             />
           </Card>
@@ -390,7 +538,7 @@ const CivicDashboard: React.FC = () => {
               value={dashboardStats.citizenSatisfactionRating}
               suffix="/ 5"
               precision={1}
-              valueStyle={{ color: '#22c55e' }}
+              valueStyle={{ color: "#22c55e" }}
               prefix={<StarOutlined />}
             />
           </Card>
@@ -400,7 +548,7 @@ const CivicDashboard: React.FC = () => {
             <Statistic
               title="सक्रिय विभाग • Active Departments"
               value={dashboardStats.activeDepartments}
-              valueStyle={{ color: '#3b82f6' }}
+              valueStyle={{ color: "#3b82f6" }}
               prefix={<BankOutlined />}
             />
           </Card>
@@ -408,17 +556,17 @@ const CivicDashboard: React.FC = () => {
       </Row>
 
       {/* Charts Row */}
-      <Row gutter={[24, 24]} style={{ marginBottom: 'var(--spacing-8)' }}>
+      <Row gutter={[24, 24]} style={{ marginBottom: "32px" }}>
         <Col xs={24} lg={16}>
           <Card
             title="शिकायत प्रवृत्ति • Issue Trends"
             className="dashboard-card animate-slide-up"
             extra={
               <Space>
-                {['7d', '30d', '90d'].map((period) => (
+                {["7d", "30d", "90d"].map((period) => (
                   <Button
                     key={period}
-                    type={timeRange === period ? 'primary' : 'default'}
+                    type={timeRange === period ? "primary" : "default"}
                     size="small"
                     onClick={() => setTimeRange(period)}
                   >
@@ -432,29 +580,29 @@ const CivicDashboard: React.FC = () => {
               <AreaChart data={trendData}>
                 <defs>
                   <linearGradient id="colorSubmitted" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="var(--color-primary)" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="var(--color-primary)" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#1890ff" stopOpacity={0.3} />
+                    <stop offset="95%" stopColor="#1890ff" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="colorResolved" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="var(--color-success)" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="var(--color-success)" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#52c41a" stopOpacity={0.3} />
+                    <stop offset="95%" stopColor="#52c41a" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--color-gray-200)" />
-                <XAxis dataKey="name" stroke="var(--color-text-secondary)" />
-                <YAxis stroke="var(--color-text-secondary)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <XAxis dataKey="name" stroke="#64748b" />
+                <YAxis stroke="#64748b" />
                 <RechartsTooltip
                   contentStyle={{
-                    backgroundColor: 'var(--color-white)',
-                    border: '1px solid var(--color-gray-200)',
-                    borderRadius: 'var(--border-radius-md)',
-                    boxShadow: 'var(--shadow-lg)',
+                    backgroundColor: "#ffffff",
+                    border: "1px solid #e2e8f0",
+                    borderRadius: "8px",
+                    boxShadow: "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)",
                   }}
                 />
                 <Area
                   type="monotone"
                   dataKey="submitted"
-                  stroke="var(--color-primary)"
+                  stroke="#1890ff"
                   fillOpacity={1}
                   fill="url(#colorSubmitted)"
                   strokeWidth={2}
@@ -462,7 +610,7 @@ const CivicDashboard: React.FC = () => {
                 <Area
                   type="monotone"
                   dataKey="resolved"
-                  stroke="var(--color-success)"
+                  stroke="#52c41a"
                   fillOpacity={1}
                   fill="url(#colorResolved)"
                   strokeWidth={2}
@@ -476,7 +624,7 @@ const CivicDashboard: React.FC = () => {
           <Card
             title="श्रेणी के अनुसार • Issues by Category"
             className="dashboard-card animate-slide-up"
-            style={{ animationDelay: '0.1s' }}
+            style={{ animationDelay: "0.1s" }}
           >
             <ResponsiveContainer width="100%" height={200}>
               <PieChart>
@@ -489,35 +637,39 @@ const CivicDashboard: React.FC = () => {
                   paddingAngle={2}
                   dataKey="count"
                 >
-                  {dashboardStats.issuesByCategory.slice(0, 6).map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.color} />
-                  ))}
+                  {dashboardStats.issuesByCategory
+                    .slice(0, 6)
+                    .map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.color} />
+                    ))}
                 </Pie>
                 <RechartsTooltip />
               </PieChart>
             </ResponsiveContainer>
-            <div style={{ marginTop: 'var(--spacing-4)' }}>
+            <div style={{ marginTop: 16 }}>
               {dashboardStats.issuesByCategory.slice(0, 4).map((item) => (
                 <div
                   key={item.category}
                   style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    marginBottom: 'var(--spacing-2)',
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    marginBottom: 8,
                   }}
                 >
                   <Space>
                     <div
                       style={{
-                        width: '12px',
-                        height: '12px',
+                        width: "12px",
+                        height: "12px",
                         backgroundColor: item.color,
-                        borderRadius: '50%',
+                        borderRadius: "50%",
                       }}
                     />
-                    <Text style={{ fontSize: '12px' }}>
-                      {item.category.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                    <Text style={{ fontSize: "12px" }}>
+                      {item.category
+                        .replace(/_/g, " ")
+                        .replace(/\b\w/g, (l) => l.toUpperCase())}
                     </Text>
                   </Space>
                   <Text strong>{item.count}</Text>
@@ -529,12 +681,20 @@ const CivicDashboard: React.FC = () => {
       </Row>
 
       {/* Recent Issues and Quick Actions */}
-      <Row gutter={[24, 24]} style={{ marginBottom: 'var(--spacing-8)' }}>
+      <Row gutter={[24, 24]} style={{ marginBottom: 32 }}>
         <Col xs={24} lg={16}>
           <Card
             title="हाल की शिकायतें • Recent Issues"
             className="dashboard-card animate-slide-up"
-            extra={<Button type="link" size="small" onClick={() => window.location.href = '/issues'}>View All</Button>}
+            extra={
+              <Button
+                type="link"
+                size="small"
+                onClick={() => (window.location.href = "/issues")}
+              >
+                View All
+              </Button>
+            }
           >
             <List
               itemLayout="horizontal"
@@ -547,10 +707,10 @@ const CivicDashboard: React.FC = () => {
                       type="text"
                       size="small"
                       icon={<EyeOutlined />}
-                      onClick={() => window.location.href = `/issues/${item.id}`}
+                      onClick={() => (window.location.href = `/issues/${item.id}`)}
                     >
                       View
-                    </Button>
+                    </Button>,
                   ]}
                 >
                   <List.Item.Meta
@@ -560,14 +720,18 @@ const CivicDashboard: React.FC = () => {
                           backgroundColor: getPriorityColor(item.priority),
                           border: `2px solid ${getPriorityColor(item.priority)}30`,
                         }}
-                        icon={categoryIcons[item.category as keyof typeof categoryIcons]}
+                        icon={
+                          categoryIcons[
+                            item.category as keyof typeof categoryIcons
+                          ]
+                        }
                       />
                     }
                     title={
                       <Space>
                         <Text strong>{item.title}</Text>
                         <Tag color={getStatusColor(item.status)}>
-                          {item.status.replace('_', ' ').toUpperCase()}
+                          {item.status.replace("_", " ").toUpperCase()}
                         </Tag>
                         <Badge
                           color={getPriorityColor(item.priority)}
@@ -586,8 +750,14 @@ const CivicDashboard: React.FC = () => {
                         <Text type="secondary">
                           <BankOutlined /> {item.department}
                         </Text>
-                        <Text type="secondary" style={{ fontSize: 'var(--font-size-sm)' }}>
-                          <CalendarOutlined /> {new Date(item.submissionDate).toLocaleDateString('hi-IN')}
+                        <Text
+                          type="secondary"
+                          style={{ fontSize: "12px" }}
+                        >
+                          <CalendarOutlined />{" "}
+                          {new Date(item.submissionDate).toLocaleDateString(
+                            "hi-IN"
+                          )}
                         </Text>
                       </Space>
                     }
@@ -602,49 +772,60 @@ const CivicDashboard: React.FC = () => {
           <Card
             title="त्वरित क्रियाएं • Quick Actions"
             className="dashboard-card animate-slide-up"
-            style={{ animationDelay: '0.1s' }}
+            style={{ animationDelay: "0.1s" }}
           >
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-3)' }}>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 12,
+              }}
+            >
               {quickActions.map((action, index) => (
                 <div
                   key={index}
                   onClick={action.onClick}
                   style={{
-                    padding: 'var(--spacing-4)',
-                    border: '1px solid var(--color-gray-200)',
-                    borderRadius: 'var(--border-radius-md)',
-                    cursor: 'pointer',
-                    transition: 'all var(--transition-fast)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 'var(--spacing-3)',
+                    padding: 16,
+                    border: "1px solid #d9d9d9",
+                    borderRadius: 6,
+                    cursor: "pointer",
+                    transition: "all 0.2s",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 12,
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = 'var(--color-primary)';
-                    e.currentTarget.style.backgroundColor = 'var(--color-primary-50)';
+                    e.currentTarget.style.borderColor = "#1890ff";
+                    e.currentTarget.style.backgroundColor = "#f0f9ff";
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = 'var(--color-gray-200)';
-                    e.currentTarget.style.backgroundColor = 'transparent';
+                    e.currentTarget.style.borderColor = "#d9d9d9";
+                    e.currentTarget.style.backgroundColor = "transparent";
                   }}
                 >
                   <div
                     style={{
-                      width: '32px',
-                      height: '32px',
-                      borderRadius: 'var(--border-radius-md)',
-                      backgroundColor: 'var(--color-primary-50)',
-                      color: 'var(--color-primary)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
+                      width: "32px",
+                      height: "32px",
+                      borderRadius: 6,
+                      backgroundColor: "#f0f9ff",
+                      color: "#1890ff",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
                     }}
                   >
                     {action.icon}
                   </div>
                   <div>
-                    <Text strong style={{ display: 'block' }}>{action.title}</Text>
-                    <Text type="secondary" style={{ fontSize: 'var(--font-size-sm)' }}>
+                    <Text strong style={{ display: "block" }}>
+                      {action.title}
+                    </Text>
+                    <Text
+                      type="secondary"
+                      style={{ fontSize: 12 }}
+                    >
                       {action.description}
                     </Text>
                   </div>
@@ -659,35 +840,35 @@ const CivicDashboard: React.FC = () => {
       <Card
         title="विभाग प्रदर्शन • Department Performance"
         className="dashboard-card animate-slide-up"
-        style={{ animationDelay: '0.2s' }}
+        style={{ animationDelay: "0.2s" }}
       >
         <Table
           dataSource={dashboardStats.departmentPerformance}
           pagination={false}
           columns={[
             {
-              title: 'Department',
-              dataIndex: 'name',
-              key: 'name',
+              title: "Department",
+              dataIndex: "name",
+              key: "name",
               render: (text: string) => <Text strong>{text}</Text>,
             },
             {
-              title: 'Total Issues',
-              dataIndex: 'totalIssues',
-              key: 'totalIssues',
-              align: 'center',
+              title: "Total Issues",
+              dataIndex: "totalIssues",
+              key: "totalIssues",
+              align: "center" as const,
             },
             {
-              title: 'Resolved',
-              dataIndex: 'resolvedIssues',
-              key: 'resolvedIssues',
-              align: 'center',
+              title: "Resolved",
+              dataIndex: "resolvedIssues",
+              key: "resolvedIssues",
+              align: "center" as const,
             },
             {
-              title: 'Resolution Rate',
-              key: 'resolutionRate',
-              align: 'center',
-              render: (_, record) => {
+              title: "Resolution Rate",
+              key: "resolutionRate",
+              align: "center" as const,
+              render: (_: any, record: any) => {
                 const rate = (record.resolvedIssues / record.totalIssues) * 100;
                 return (
                   <div>
@@ -702,20 +883,20 @@ const CivicDashboard: React.FC = () => {
               },
             },
             {
-              title: 'Avg Resolution Time',
-              dataIndex: 'avgResolutionTime',
-              key: 'avgResolutionTime',
-              align: 'center',
+              title: "Avg Resolution Time",
+              dataIndex: "avgResolutionTime",
+              key: "avgResolutionTime",
+              align: "center" as const,
               render: (time: number) => `${time}h`,
             },
             {
-              title: 'Rating',
-              dataIndex: 'rating',
-              key: 'rating',
-              align: 'center',
+              title: "Rating",
+              dataIndex: "rating",
+              key: "rating",
+              align: "center" as const,
               render: (rating: number) => (
                 <Space>
-                  <StarOutlined style={{ color: '#faad14' }} />
+                  <StarOutlined style={{ color: "#faad14" }} />
                   <Text strong>{rating}</Text>
                 </Space>
               ),

@@ -6,7 +6,7 @@ export interface Citizen {
   phone: string;
   alternatePhone?: string;
   dateOfBirth: string;
-  gender: 'male' | 'female' | 'other';
+  gender: "male" | "female" | "other";
   address: {
     street: string;
     landmark?: string;
@@ -35,8 +35,14 @@ export interface CivicIssue {
   description: string;
   category: IssueCategory;
   subCategory?: string;
-  priority: 'low' | 'medium' | 'high' | 'critical';
-  status: 'submitted' | 'acknowledged' | 'in_progress' | 'resolved' | 'closed' | 'rejected';
+  priority: "low" | "medium" | "high" | "critical";
+  status:
+    | "submitted"
+    | "acknowledged"
+    | "in_progress"
+    | "resolved"
+    | "closed"
+    | "rejected";
   citizenId: string;
   citizen: Citizen;
   location: {
@@ -52,7 +58,7 @@ export interface CivicIssue {
   attachments?: {
     id: string;
     url: string;
-    type: 'image' | 'video' | 'document';
+    type: "image" | "video" | "document";
     name: string;
     size: number;
   }[];
@@ -124,25 +130,25 @@ export interface Officer {
   performanceRating?: number;
 }
 
-export type IssueCategory = 
-  | 'road_and_transport'
-  | 'water_supply'
-  | 'electricity'
-  | 'sanitation'
-  | 'public_health'
-  | 'environment'
-  | 'education'
-  | 'public_safety'
-  | 'housing'
-  | 'taxation'
-  | 'parks_and_recreation'
-  | 'public_services'
-  | 'infrastructure'
-  | 'pollution'
-  | 'street_lighting'
-  | 'drainage'
-  | 'garbage_collection'
-  | 'other';
+export type IssueCategory =
+  | "road_and_transport"
+  | "water_supply"
+  | "electricity"
+  | "sanitation"
+  | "public_health"
+  | "environment"
+  | "education"
+  | "public_safety"
+  | "housing"
+  | "taxation"
+  | "parks_and_recreation"
+  | "public_services"
+  | "infrastructure"
+  | "pollution"
+  | "street_lighting"
+  | "drainage"
+  | "garbage_collection"
+  | "other";
 
 export interface IssueCategoryConfig {
   key: IssueCategory;
@@ -180,12 +186,12 @@ export interface Notification {
   id: string;
   title: string;
   message: string;
-  type: 'info' | 'success' | 'warning' | 'error';
+  type: "info" | "success" | "warning" | "error";
   timestamp: string;
   read: boolean;
   actionUrl?: string;
   relatedEntity?: {
-    type: 'issue' | 'citizen' | 'department';
+    type: "issue" | "citizen" | "department";
     id: string;
   };
 }
@@ -195,7 +201,7 @@ export interface AdminUser {
   username: string;
   email: string;
   fullName: string;
-  role: 'super_admin' | 'admin' | 'department_head' | 'officer';
+  role: "super_admin" | "admin" | "department_head" | "officer";
   department?: string;
   permissions: string[];
   active: boolean;
@@ -235,5 +241,5 @@ export interface PaginationParams {
   page: number;
   limit: number;
   sortBy?: string;
-  sortOrder?: 'asc' | 'desc';
+  sortOrder?: "asc" | "desc";
 }

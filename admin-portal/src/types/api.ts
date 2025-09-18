@@ -64,18 +64,18 @@ export interface Department {
 }
 
 export enum ReportStatus {
-  SUBMITTED = 'submitted',
-  ACKNOWLEDGED = 'acknowledged',
-  IN_PROGRESS = 'in_progress',
-  RESOLVED = 'resolved',
-  REJECTED = 'rejected'
+  SUBMITTED = "submitted",
+  ACKNOWLEDGED = "acknowledged",
+  IN_PROGRESS = "in_progress",
+  RESOLVED = "resolved",
+  REJECTED = "rejected",
 }
 
 export enum ReportPriority {
-  LOW = 'low',
-  MEDIUM = 'medium',
-  HIGH = 'high',
-  CRITICAL = 'critical'
+  LOW = "low",
+  MEDIUM = "medium",
+  HIGH = "high",
+  CRITICAL = "critical",
 }
 
 export interface LoginRequest {
