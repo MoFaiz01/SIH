@@ -60,7 +60,7 @@ const { Header, Sider, Content } = Layout;
 const { Text } = Typography;
 
 const AdminLayout: React.FC = () => {
-  const [collapsed, setCollapsed] = useState(window.innerWidth < 768);
+  const [collapsed, setCollapsed] = useState(window.innerWidth < 768 ? true : false);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [searchVisible, setSearchVisible] = useState(false);
@@ -459,40 +459,47 @@ const AdminLayout: React.FC = () => {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                width: "40px",
-                height: "40px",
-                borderRadius: "var(--border-radius-lg)",
-                background: "rgba(255,255,255,0.2)",
-                backdropFilter: "blur(10px)",
-                marginRight: collapsed ? 0 : "var(--spacing-3)",
-                border: "2px solid rgba(255,255,255,0.3)",
-                boxShadow: "0 4px 15px rgba(0,0,0,0.2)",
+                width: "48px",
+                height: "48px",
+                borderRadius: "var(--border-radius-full)",
+                background: "rgba(255,255,255,0.25)",
+                backdropFilter: "blur(12px)",
+                marginRight: collapsed ? 0 : "var(--spacing-4)",
+                border: "2px solid rgba(255,255,255,0.4)",
+                boxShadow: "0 6px 20px rgba(0,0,0,0.25)",
               }}
             >
               <GlobalOutlined
-                style={{ color: "#fff", fontSize: "20px", fontWeight: "bold" }}
+                style={{ color: "#fff", fontSize: "24px", fontWeight: "bold" }}
               />
             </div>
             {!collapsed && (
-              <div>
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  lineHeight: 1.2,
+                }}
+              >
                 <Text
                   strong
                   style={{
-                    fontSize: "20px",
+                    fontSize: "22px",
                     color: "#fff",
-                    display: "block",
-                    fontWeight: "700",
-                    textShadow: "0 1px 3px rgba(0,0,0,0.3)",
+                    fontWeight: "800",
+                    textShadow: "0 1px 4px rgba(0,0,0,0.35)",
+                    marginBottom: "4px",
                   }}
                 >
                   समाधान Portal
                 </Text>
                 <Text
                   style={{
-                    fontSize: "12px",
-                    color: "rgba(255,255,255,0.9)",
-                    fontWeight: "500",
-                    letterSpacing: "0.5px",
+                    fontSize: "13px",
+                    color: "rgba(255,255,255,0.95)",
+                    fontWeight: "600",
+                    letterSpacing: "0.6px",
                   }}
                 >
                   नागरिक शिकायत प्रबंधन • Civic Issue Management
@@ -588,6 +595,7 @@ const AdminLayout: React.FC = () => {
               // Let CSS control header shadow depth via body.scrolled
               borderBottom: `1px solid ${isDarkMode ? "var(--color-dark-border)" : "var(--color-gray-200)"}`,
               height: "64px",
+              marginLeft: !isMobile ? (collapsed ? 80 : 200) : 0,
             }}
           >
             <div style={{ display: "flex", alignItems: "center" }}>
@@ -603,6 +611,7 @@ const AdminLayout: React.FC = () => {
                   color: isDarkMode
                     ? "var(--color-dark-text-primary)"
                     : "var(--color-text-primary)",
+                  filter: "drop-shadow(0 0 1px rgba(0,0,0,0.2))",
                 }}
               />
 
@@ -678,29 +687,31 @@ const AdminLayout: React.FC = () => {
                   }}
                 >
                   <Space align="center">
-                    <Avatar
-                      size={36}
-                      icon={<UserOutlined />}
-                      style={{
-                        background:
-                          "linear-gradient(135deg, var(--color-peacock-blue), var(--color-saffron))",
-                        border: "2px solid #fff",
-                      }}
-                    />
+                <Avatar
+                  size={40}
+                  icon={<UserOutlined />}
+                  style={{
+                    background:
+                      "linear-gradient(135deg, var(--color-peacock-blue), var(--color-saffron))",
+                    border: "2px solid #fff",
+                    objectFit: "cover",
+                  }}
+                />
                     {!isMobile && (
                       <Space direction="vertical" size={0}>
-                        <Text
-                          strong
-                          style={{
-                            fontSize: "14px",
-                            color: isDarkMode ? "#fff" : "#333",
-                          }}
-                        >
-                          {currentUser?.full_name || "Admin User"}
-                        </Text>
-                        <Text type="secondary" style={{ fontSize: "12px" }}>
-                          {currentUser?.email}
-                        </Text>
+                    <Text
+                      strong
+                      style={{
+                        fontSize: "15px",
+                        color: isDarkMode ? "#fff" : "#222",
+                        lineHeight: 1.1,
+                      }}
+                    >
+                      {currentUser?.full_name || "Admin User"}
+                    </Text>
+                    <Text type="secondary" style={{ fontSize: "13px", lineHeight: 1 }}>
+                      {currentUser?.email}
+                    </Text>
                       </Space>
                     )}
                   </Space>
@@ -722,6 +733,7 @@ const AdminLayout: React.FC = () => {
               transition: "all var(--transition-base)",
               position: "relative",
               overflow: "auto",
+              marginLeft: !isMobile && !collapsed ? 200 : isMobile ? "var(--spacing-4)" : "var(--spacing-6)",
             }}
           >
             <Outlet />
