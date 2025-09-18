@@ -6,50 +6,90 @@
 
 /* Header area */
 .department-page .page-header {
-  margin-bottom: var(--spacing-4);
+  margin-bottom: var(--space-4);
 }
 
 .department-page .header-actions {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: var(--spacing-3);
+  margin-bottom: var(--space-3);
 }
 
 /* Stats cards */
 .department-stats .ant-card {
-  border-radius: var(--border-radius-lg);
+  border-radius: var(--radius-lg);
   border: 1px solid var(--color-gray-200);
   box-shadow: var(--shadow-sm);
 }
 
 /* Filters card */
 .department-filters .ant-card {
-  border-radius: var(--border-radius-lg);
+  border-radius: var(--radius-lg);
 }
 
 /* Table polish */
 .department-table .ant-table {
-  border-radius: var(--border-radius-lg);
+  border-radius: var(--radius-lg);
 }
 
 .department-table .ant-table-thead > tr > th {
-  background: var(--color-gray-100) !important;
+  background: var(--gray-100) !important;
 }
 
 /* Drawer details */
 .department-drawer .ant-descriptions-view {
-  border-radius: var(--border-radius-md);
+  border-radius: var(--radius-md);
 }
 
 /* Modal form spacing */
 .department-modal .ant-form-item {
-  margin-bottom: 14px;
+  margin-bottom: var(--space-3);
 }
 
 /* Quick tag list style */
 .department-tags .ant-tag {
-  margin-bottom: 4px;
+  margin-bottom: var(--space-1);
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 575px) {
+  .department-page .page-header {
+    margin-bottom: var(--space-3);
+  }
+
+  .department-page .header-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+
+  .department-stats .ant-card,
+  .department-filters .ant-card {
+    margin-bottom: var(--space-3);
+    border-radius: var(--radius-md);
+  }
+
+  .department-table .ant-table {
+    border-radius: var(--radius-md);
+  }
+
+  .department-modal .ant-form-item {
+    margin-bottom: var(--space-2);
+  }
+}
+
+@media (min-width: 576px) and (max-width: 767px) {
+  .department-page .header-actions {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .department-stats .ant-card,
+  .department-filters .ant-card {
+    margin-bottom: var(--space-4);
+  }
 }
 
 /* Dark theme adjustments */

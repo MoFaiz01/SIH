@@ -6,44 +6,84 @@
 
 /* Header area */
 .issue-page .page-header {
-  margin-bottom: var(--spacing-4);
+  margin-bottom: var(--space-4);
 }
 
 /* Stats cards */
 .issue-stats .ant-card {
-  border-radius: var(--border-radius-lg);
+  border-radius: var(--radius-lg);
   border: 1px solid var(--color-gray-200);
   box-shadow: var(--shadow-sm);
 }
 
 /* Filters card */
 .issue-filters .ant-card {
-  border-radius: var(--border-radius-lg);
+  border-radius: var(--radius-lg);
 }
 
 /* Table polish */
 .issue-table .ant-table {
-  border-radius: var(--border-radius-lg);
+  border-radius: var(--radius-lg);
 }
 
 .issue-table .ant-table-thead > tr > th {
-  background: var(--color-gray-100) !important;
+  background: var(--gray-100) !important;
 }
 
 /* Drawer details */
 .issue-drawer .ant-descriptions-view {
-  border-radius: var(--border-radius-md);
+  border-radius: var(--radius-md);
 }
 
 /* Modal form spacing */
 .issue-modal .ant-form-item {
-  margin-bottom: 14px;
+  margin-bottom: var(--space-3);
 }
 
 /* Attachments grid */
 .issue-attachments .ant-card {
-  border-radius: var(--border-radius-md);
+  border-radius: var(--radius-md);
   overflow: hidden;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 575px) {
+  .issue-page .page-header {
+    margin-bottom: var(--space-3);
+  }
+
+  .issue-stats .ant-card,
+  .issue-filters .ant-card {
+    margin-bottom: var(--space-3);
+    border-radius: var(--radius-md);
+  }
+
+  .issue-table .ant-table {
+    border-radius: var(--radius-md);
+  }
+
+  .issue-modal .ant-form-item {
+    margin-bottom: var(--space-2);
+  }
+
+  .issue-attachments .ant-card {
+    margin-bottom: var(--space-2);
+  }
+}
+
+@media (min-width: 576px) and (max-width: 767px) {
+  .issue-page .page-header {
+    margin-bottom: var(--space-3);
+  }
+
+  .issue-stats .ant-card,
+  .issue-filters .ant-card {
+    margin-bottom: var(--space-4);
+  }
+
+  .issue-attachments .ant-card {
+    margin-bottom: var(--space-3);
+  }
 }
 
 /* Dark theme adjustments */

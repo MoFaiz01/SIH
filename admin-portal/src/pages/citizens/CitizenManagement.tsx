@@ -44,6 +44,7 @@ import type { ColumnsType } from "antd/es/table";
 import type { MenuProps } from "antd";
 import { Citizen } from "../../types/civic";
 import Toast from "../../components/ui/Toast";
+import "./CitizenManagement.css";
 
 const { Title, Text } = Typography;
 const { Option } = Select;
@@ -322,26 +323,26 @@ const CitizenManagement: React.FC = () => {
       title: "Contact Information",
       key: "contact",
       render: (_, record) => (
-        <Space direction="vertical" size={0}>
+        <div className="contact-info">
           <Text>
             <MailOutlined /> {record.email}
           </Text>
           <Text>
             <PhoneOutlined /> {record.phone}
           </Text>
-        </Space>
+        </div>
       ),
     },
     {
       title: "Location",
       key: "location",
       render: (_, record) => (
-        <Space direction="vertical" size={0}>
+        <div className="location-info">
           <Text>
             {record.address.city}, {record.address.state}
           </Text>
           <Text type="secondary">{record.address.pincode}</Text>
-        </Space>
+        </div>
       ),
     },
     {
@@ -350,6 +351,7 @@ const CitizenManagement: React.FC = () => {
       key: "gender",
       render: (gender: string) => (
         <Tag
+          className="gender-tag"
           icon={
             gender === "male" ? (
               <ManOutlined />
@@ -375,7 +377,7 @@ const CitizenManagement: React.FC = () => {
       title: "Status",
       key: "status",
       render: (_, record) => (
-        <Space direction="vertical" size={0}>
+        <div className="status-info">
           <Badge
             status={record.verified ? "success" : "warning"}
             text={record.verified ? "Verified" : "Unverified"}
@@ -384,7 +386,7 @@ const CitizenManagement: React.FC = () => {
             Registered:{" "}
             {new Date(record.registrationDate).toLocaleDateString("hi-IN")}
           </Text>
-        </Space>
+        </div>
       ),
     },
     {
@@ -415,17 +417,10 @@ const CitizenManagement: React.FC = () => {
   };
 
   return (
-    <div style={{ padding: "24px" }}>
+    <div className="citizen-page" style={{ padding: "24px" }}>
       {/* Header */}
-      <div style={{ marginBottom: "24px" }}>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginBottom: "16px",
-          }}
-        >
+      <div className="page-header">
+        <div className="header-actions">
           <div>
             <Title level={2} style={{ margin: 0 }}>
               नागरिक प्रबंधन • Citizen Management
@@ -444,7 +439,7 @@ const CitizenManagement: React.FC = () => {
         </div>
 
         {/* Stats Cards */}
-        <Row gutter={16} style={{ marginBottom: "24px" }}>
+        <Row gutter={16} className="citizen-stats" style={{ marginBottom: "24px" }}>
           <Col xs={24} sm={6}>
             <Card>
               <Statistic
@@ -488,7 +483,7 @@ const CitizenManagement: React.FC = () => {
         </Row>
 
         {/* Filters */}
-        <Card style={{ marginBottom: "24px" }}>
+        <Card className="citizen-filters" style={{ marginBottom: "24px" }}>
           <Row gutter={16} align="middle">
             <Col flex="1">
               <Input.Search
@@ -497,14 +492,14 @@ const CitizenManagement: React.FC = () => {
                 enterButton
                 size="large"
                 onSearch={handleSearch}
-                style={{ maxWidth: "400px" }}
+                className="citizen-filters"
               />
             </Col>
             <Col>
               <Select
                 value={filterStatus}
                 onChange={setFilterStatus}
-                style={{ width: 150 }}
+                className="filter-select"
               >
                 <Option value="all">All Citizens</Option>
                 <Option value="verified">Verified Only</Option>
@@ -512,14 +507,14 @@ const CitizenManagement: React.FC = () => {
               </Select>
             </Col>
             <Col>
-              <Button icon={<DownloadOutlined />}>Export</Button>
+              <Button icon={<DownloadOutlined />} className="export-btn">Export</Button>
             </Col>
           </Row>
         </Card>
       </div>
 
       {/* Citizens Table */}
-      <Card>
+      <Card className="citizen-table">
         <Table
           columns={columns}
           dataSource={filteredCitizens}
@@ -544,8 +539,9 @@ const CitizenManagement: React.FC = () => {
         onOk={() => form.submit()}
         width={800}
         okText={selectedCitizen ? "Update" : "Add"}
+        className="citizen-modal"
       >
-        <Form form={form} layout="vertical" onFinish={handleSubmit}>
+        <Form form={form} layout="vertical" onFinish={handleSubmit} className="citizen-modal">
           <Row gutter={16}>
             <Col span={12}>
               <Form.Item
@@ -792,6 +788,7 @@ const CitizenManagement: React.FC = () => {
         size="large"
         onClose={() => setIsDetailDrawerVisible(false)}
         open={isDetailDrawerVisible}
+        className="citizen-drawer"
       >
         {selectedCitizen && (
           <div>
@@ -799,6 +796,7 @@ const CitizenManagement: React.FC = () => {
               <Avatar
                 size={80}
                 icon={<UserOutlined />}
+                className="citizen-avatar"
                 style={{ marginBottom: "16px" }}
               />
               <Title level={3} style={{ margin: 0 }}>
@@ -895,19 +893,21 @@ const CitizenManagement: React.FC = () => {
 
               <TabPane tab="Emergency Contact" key="3">
                 {selectedCitizen.emergencyContact ? (
-                  <Descriptions bordered column={1}>
-                    <Descriptions.Item label="Name">
-                      {selectedCitizen.emergencyContact.name}
-                    </Descriptions.Item>
-                    <Descriptions.Item label="Phone">
-                      <Text copyable>
-                        {selectedCitizen.emergencyContact.phone}
-                      </Text>
-                    </Descriptions.Item>
-                    <Descriptions.Item label="Relationship">
-                      {selectedCitizen.emergencyContact.relationship}
-                    </Descriptions.Item>
-                  </Descriptions>
+                  <div className="emergency-contact">
+                    <Descriptions bordered column={1}>
+                      <Descriptions.Item label="Name">
+                        {selectedCitizen.emergencyContact.name}
+                      </Descriptions.Item>
+                      <Descriptions.Item label="Phone">
+                        <Text copyable>
+                          {selectedCitizen.emergencyContact.phone}
+                        </Text>
+                      </Descriptions.Item>
+                      <Descriptions.Item label="Relationship">
+                        {selectedCitizen.emergencyContact.relationship}
+                      </Descriptions.Item>
+                    </Descriptions>
+                  </div>
                 ) : (
                   <Alert
                     message="No emergency contact information available"
@@ -942,7 +942,7 @@ const CitizenManagement: React.FC = () => {
               </TabPane>
             </Tabs>
 
-            <div style={{ marginTop: "24px", textAlign: "center" }}>
+            <div className="drawer-actions">
               <Space>
                 <Button
                   type="primary"

@@ -6,12 +6,12 @@
 
 /* Section spacing */
 .civic-dashboard .section {
-  margin-bottom: var(--spacing-6);
+  margin-bottom: var(--space-6);
 }
 
 /* Dashboard cards */
 .dashboard-card {
-  border-radius: var(--border-radius-lg);
+  border-radius: var(--radius-lg);
   border: 1px solid var(--color-gray-200);
   box-shadow: var(--shadow-sm);
   transition: transform var(--transition-base), box-shadow var(--transition-base);
@@ -25,7 +25,7 @@
 /* Stats cards (top row) */
 .stats-card {
   border: 1px solid var(--color-gray-200);
-  border-radius: var(--border-radius-lg);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   transition: transform var(--transition-base), box-shadow var(--transition-base);
 }
@@ -36,56 +36,107 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 575px) {
+  .civic-dashboard .section {
+    margin-bottom: var(--space-4);
+  }
+
+  .dashboard-card,
+  .stats-card {
+    margin-bottom: var(--space-3);
+    border-radius: var(--radius-md);
+  }
+
+  .stats-card .stats-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .quick-actions {
+    gap: var(--space-2);
+  }
+
+  .quick-actions .tile {
+    padding: var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .quick-actions .tile .icon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 767px) {
+  .civic-dashboard .section {
+    margin-bottom: var(--space-5);
+  }
+
+  .dashboard-card,
+  .stats-card {
+    margin-bottom: var(--space-4);
+  }
+
+  .quick-actions {
+    gap: var(--space-3);
+  }
+
+  .quick-actions .tile {
+    padding: var(--space-4);
+  }
 }
 
 /* Alerts row */
 .civic-dashboard .ant-alert {
-  border-radius: var(--border-radius-md);
+  border-radius: var(--radius-md);
 }
 
 /* Recharts tooltip override for better contrast */
 .recharts-default-tooltip {
-  border-radius: var(--border-radius-md) !important;
+  border-radius: var(--radius-md) !important;
   border: 1px solid var(--color-gray-200) !important;
   box-shadow: var(--shadow-lg) !important;
 }
 
 /* Recent Issues list */
 .civic-dashboard .ant-list-item {
-  border-radius: var(--border-radius-md);
+  border-radius: var(--radius-md);
 }
 
 /* Quick actions tiles */
 .quick-actions {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .quick-actions .tile {
-  padding: 16px;
+  padding: var(--space-4);
   border: 1px solid var(--color-gray-200);
-  border-radius: var(--border-radius-md);
+  border-radius: var(--radius-md);
   cursor: pointer;
   transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .quick-actions .tile:hover {
-  border-color: var(--color-primary);
-  background-color: var(--color-primary-50);
+  border-color: var(--primary-500);
+  background-color: var(--primary-50);
   transform: translateY(-1px);
 }
 
 .quick-actions .tile .icon {
   width: 32px;
   height: 32px;
-  border-radius: 8px;
-  background-color: var(--color-primary-50);
-  color: var(--color-primary);
+  border-radius: var(--radius-lg);
+  background-color: var(--primary-50);
+  color: var(--primary-500);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -93,11 +144,11 @@
 
 /* Table tweaks */
 .civic-dashboard .ant-table-wrapper .ant-table {
-  border-radius: var(--border-radius-md);
+  border-radius: var(--radius-md);
 }
 
 .civic-dashboard .ant-table-thead > tr > th {
-  background: var(--color-gray-100) !important;
+  background: var(--gray-100) !important;
 }
 
 /* Dark mode adjustments */

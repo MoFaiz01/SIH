@@ -6,12 +6,12 @@
 
 /* Header */
 .reports-page .page-header {
-  margin-bottom: var(--spacing-4);
+  margin-bottom: var(--space-4);
 }
 
 /* Stats cards */
 .reports-stats .ant-card {
-  border-radius: var(--border-radius-lg);
+  border-radius: var(--radius-lg);
   border: 1px solid var(--color-gray-200);
   box-shadow: var(--shadow-sm);
   transition: transform var(--transition-base), box-shadow var(--transition-base);
@@ -25,26 +25,62 @@
 
 /* Filters */
 .reports-filters .ant-card {
-  border-radius: var(--border-radius-lg);
+  border-radius: var(--radius-lg);
 }
 
 /* Table polish */
 .reports-table .ant-table {
-  border-radius: var(--border-radius-lg);
+  border-radius: var(--radius-lg);
 }
 
 .reports-table .ant-table-thead > tr > th {
-  background: var(--color-gray-100) !important;
+  background: var(--gray-100) !important;
 }
 
 /* Drawer details */
 .reports-drawer .ant-card {
-  border-radius: var(--border-radius-md);
+  border-radius: var(--radius-md);
 }
 
 /* Image thumbs */
 .reports-images .ant-image-img {
-  border-radius: var(--border-radius-md);
+  border-radius: var(--radius-md);
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 575px) {
+  .reports-page .page-header {
+    margin-bottom: var(--space-3);
+  }
+
+  .reports-stats .ant-card,
+  .reports-filters .ant-card {
+    margin-bottom: var(--space-3);
+    border-radius: var(--radius-md);
+  }
+
+  .reports-table .ant-table {
+    border-radius: var(--radius-md);
+  }
+
+  .reports-drawer .ant-card {
+    margin-bottom: var(--space-3);
+  }
+}
+
+@media (min-width: 576px) and (max-width: 767px) {
+  .reports-page .page-header {
+    margin-bottom: var(--space-3);
+  }
+
+  .reports-stats .ant-card,
+  .reports-filters .ant-card {
+    margin-bottom: var(--space-4);
+  }
+
+  .reports-drawer .ant-card {
+    margin-bottom: var(--space-4);
+  }
 }
 
 /* Dark theme adjustments */

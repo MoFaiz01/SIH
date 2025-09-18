@@ -31,6 +31,7 @@ import {
 import DataTable from "../../components/ui/DataTable";
 import Toast from "../../components/ui/Toast";
 import { TableSkeleton } from "../../components/ui/Skeleton";
+import "./UserManagement.css";
 
 const { Title, Text } = Typography;
 // const { TabPane } = Tabs; // Commented out as it's deprecated

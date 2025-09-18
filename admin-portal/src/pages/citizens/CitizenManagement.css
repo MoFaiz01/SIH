@@ -1,0 +1,267 @@
+/* CitizenManagement specific styles */
+
+.citizen-page {
+  display: block;
+}
+
+/* Header area */
+.citizen-page .page-header {
+  margin-bottom: var(--space-4);
+}
+
+.citizen-page .header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+/* Stats cards */
+.citizen-stats .ant-card {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-gray-200);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.citizen-stats .ant-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Filters card */
+.citizen-filters .ant-card {
+  border-radius: var(--radius-lg);
+}
+
+/* Table polish */
+.citizen-table .ant-table {
+  border-radius: var(--radius-lg);
+}
+
+.citizen-table .ant-table-thead > tr > th {
+  background: var(--gray-100) !important;
+}
+
+/* Citizen avatar in table */
+.citizen-table .ant-avatar {
+  border: 2px solid var(--color-gray-200);
+}
+
+/* Contact information styling */
+.citizen-table .contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.citizen-table .contact-info .anticon {
+  margin-right: var(--space-1);
+  color: var(--color-gray-500);
+}
+
+/* Location information */
+.citizen-table .location-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* Status badges */
+.citizen-table .status-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.citizen-table .status-info .ant-badge {
+  margin-bottom: var(--space-1);
+}
+
+/* Gender tags */
+.citizen-table .gender-tag {
+  font-size: var(--text-sm);
+}
+
+/* Drawer details */
+.citizen-drawer .ant-descriptions-view {
+  border-radius: var(--radius-md);
+}
+
+.citizen-drawer .ant-descriptions-item-label,
+.citizen-drawer .ant-descriptions-item-content {
+  padding: var(--space-3) !important;
+}
+
+/* Modal form spacing */
+.citizen-modal .ant-form-item {
+  margin-bottom: var(--space-3);
+}
+
+.citizen-modal .ant-form-item-label {
+  padding-bottom: var(--space-1);
+}
+
+/* Avatar in drawer */
+.citizen-drawer .citizen-avatar {
+  border: 3px solid var(--color-gray-200);
+  box-shadow: var(--shadow-md);
+}
+
+/* Tabs in drawer */
+.citizen-drawer .ant-tabs-tab {
+  font-size: var(--text-sm);
+}
+
+/* Emergency contact section */
+.citizen-drawer .emergency-contact {
+  padding: var(--space-3);
+  background: var(--gray-50);
+  border-radius: var(--radius-md);
+  margin: var(--space-3) 0;
+}
+
+/* Action buttons in drawer */
+.citizen-drawer .drawer-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-gray-200);
+  margin-top: var(--space-4);
+}
+
+/* Search and filter section */
+.citizen-filters .ant-input-search {
+  max-width: 400px;
+}
+
+.citizen-filters .filter-select {
+  min-width: 150px;
+}
+
+/* Export button */
+.citizen-filters .export-btn {
+  border-radius: var(--radius-md);
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 575px) {
+  .citizen-page .page-header {
+    margin-bottom: var(--space-3);
+  }
+
+  .citizen-page .header-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+
+  .citizen-page .header-actions .ant-btn {
+    width: 100%;
+  }
+
+  .citizen-stats .ant-card,
+  .citizen-filters .ant-card {
+    margin-bottom: var(--space-3);
+    border-radius: var(--radius-md);
+  }
+
+  .citizen-table .ant-table {
+    border-radius: var(--radius-md);
+  }
+
+  .citizen-table .ant-table-thead > tr > th,
+  .citizen-table .ant-table-tbody > tr > td {
+    padding: var(--space-2) var(--space-1) !important;
+    font-size: var(--text-xs);
+  }
+
+  .citizen-table .contact-info,
+  .citizen-table .location-info,
+  .citizen-table .status-info {
+    gap: 0;
+  }
+
+  .citizen-table .contact-info .ant-typography,
+  .citizen-table .location-info .ant-typography {
+    font-size: var(--text-xs);
+  }
+
+  .citizen-modal {
+    width: 95% !important;
+    max-width: none !important;
+    margin: var(--space-2);
+  }
+
+  .citizen-modal .ant-form-item {
+    margin-bottom: var(--space-2);
+  }
+
+  .citizen-drawer {
+    width: 95% !important;
+  }
+
+  .citizen-drawer .drawer-actions {
+    flex-direction: column;
+  }
+
+  .citizen-drawer .drawer-actions .ant-btn {
+    width: 100%;
+  }
+
+  .citizen-filters .ant-input-search {
+    max-width: none;
+    margin-bottom: var(--space-2);
+  }
+
+  .citizen-filters .filter-select {
+    width: 100%;
+    margin-bottom: var(--space-2);
+  }
+}
+
+@media (min-width: 576px) and (max-width: 767px) {
+  .citizen-page .header-actions {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .citizen-stats .ant-card,
+  .citizen-filters .ant-card {
+    margin-bottom: var(--space-4);
+  }
+
+  .citizen-table .ant-table-thead > tr > th,
+  .citizen-table .ant-table-tbody > tr > td {
+    padding: var(--space-2) var(--space-1) !important;
+  }
+
+  .citizen-modal {
+    width: 90% !important;
+  }
+
+  .citizen-drawer {
+    width: 80% !important;
+  }
+}
+
+/* Dark theme adjustments */
+body.dark-theme .citizen-stats .ant-card,
+body.dark-theme .citizen-table .ant-table,
+body.dark-theme .citizen-filters .ant-card {
+  border-color: var(--color-dark-border);
+}
+
+body.dark-theme .citizen-table .ant-table-thead > tr > th {
+  background: var(--color-dark-bg-secondary) !important;
+}
+
+body.dark-theme .citizen-drawer .emergency-contact {
+  background: var(--color-dark-bg-tertiary);
+}
+
+body.dark-theme .citizen-drawer .drawer-actions {
+  border-top-color: var(--color-dark-border);
+}
