@@ -1,44 +1,5 @@
 import React, { useState, useEffect } from "react";
 import {
-  Card,
-  Row,
-  Col,
-  Space,
-  Typography,
-  Progress,
-  List,
-  Avatar,
-  Tag,
-  Button,
-  Statistic,
-  Badge,
-  Alert,
-  Table,
-  Select,
-  DatePicker,
-} from "antd";
-import {
-  AlertOutlined,
-  CheckCircleOutlined,
-  ClockCircleOutlined,
-  TeamOutlined,
-  BankOutlined,
-  ArrowUpOutlined,
-  ArrowDownOutlined,
-  EyeOutlined,
-  SyncOutlined,
-  DownloadOutlined,
-  EnvironmentOutlined,
-  CalendarOutlined,
-  UserOutlined,
-  StarOutlined,
-  BugOutlined,
-  CarOutlined,
-  ThunderboltOutlined,
-  HeartOutlined,
-  BuildOutlined,
-} from "@ant-design/icons";
-import {
   AreaChart,
   Area,
   PieChart,
@@ -50,16 +11,6 @@ import {
   Tooltip as RechartsTooltip,
   ResponsiveContainer,
 } from "recharts";
-import {
-  StatsSkeleton,
-  ChartSkeleton,
-  TableSkeleton,
-} from "../../components/ui/Skeleton";
-import Toast from "../../components/ui/Toast";
-import "./CivicDashboard.css";
-
-const { Title, Text } = Typography;
-const { RangePicker } = DatePicker;
 
 // Define types locally since they're not imported
 interface DashboardStats {
@@ -215,7 +166,7 @@ const recentIssues = [
 ];
 
 const categoryIcons = {
-  road_and_transport: <CarOutlined />,
+  road_and_transport: "🚗",
   water_supply: <ThunderboltOutlined />,
   electricity: <ThunderboltOutlined />,
   sanitation: <BuildOutlined />,
