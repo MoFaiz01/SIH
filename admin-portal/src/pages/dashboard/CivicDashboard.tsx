@@ -11,6 +11,47 @@ import {
   Tooltip as RechartsTooltip,
   ResponsiveContainer,
 } from "recharts";
+import {
+  Card,
+  Row,
+  Col,
+  Space,
+  Typography,
+  Select,
+  Button,
+  Alert,
+  List,
+  Avatar,
+  Tag,
+  Badge,
+  Statistic,
+  Progress,
+  Table,
+  DatePicker,
+} from "antd";
+import Text from "antd/lib/typography/Text";
+import {
+  AlertOutlined,
+  TeamOutlined,
+  BankOutlined,
+  EnvironmentOutlined,
+  SyncOutlined,
+  DownloadOutlined,
+  ClockCircleOutlined,
+  CheckCircleOutlined,
+  ArrowUpOutlined,
+  ArrowDownOutlined,
+  StarOutlined,
+  EyeOutlined,
+  UserOutlined,
+  CalendarOutlined,
+  ThunderboltOutlined,
+  BuildOutlined,
+  HeartOutlined,
+  BugOutlined,
+} from "@ant-design/icons";
+import { Toast } from "../../components/ui/Toast";
+import { StatsSkeleton, ChartSkeleton, TableSkeleton } from "../../components/ui/Skeleton";
 
 // Define types locally since they're not imported
 interface DashboardStats {
@@ -297,18 +338,18 @@ const CivicDashboard: React.FC = () => {
           }}
         >
           <div>
-            <Title
+            <Typography.Title
               level={1}
               style={{ margin: 0, marginBottom: 8 }}
             >
               समाधान Dashboard
-            </Title>
+            </Typography.Title>
             <Text type="secondary" style={{ fontSize: 16 }}>
               नागरिक शिकायत प्रबंधन सिस्टम • Civic Issue Management System
             </Text>
           </div>
           <Space>
-            <RangePicker />
+            <DatePicker.RangePicker />
             <Select
               value={selectedCategory}
               onChange={setSelectedCategory}
